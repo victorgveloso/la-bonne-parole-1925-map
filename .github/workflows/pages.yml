@@ -1,0 +1,56 @@
+name: Build and deploy map
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'georef_*.js'
+      - 'portraits/**'
+      - 'data/**'
+      - 'build/**'
+      - 'requirements.txt'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build data.js
+        run: python build/build_data.py data/femmes_BonneParole_1925.xlsx build/portraits.json .
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp index.html data.js georef_*.js _site/
+          cp -r portraits _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
