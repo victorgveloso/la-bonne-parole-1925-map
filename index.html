@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ecd8">
 <title>Les femmes de La Bonne Parole, 1925 — carte</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
 <style>
@@ -86,14 +87,65 @@
   .maplibregl-popup-tip{border-top-color:var(--paper)!important}
   .maplibregl-ctrl-attrib{font-family:var(--serif);background:rgba(244,236,216,.85)!important}
   #notice{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;font-size:13px;padding:6px 12px;display:none}
-  @media (max-width:800px){#controls{width:calc(100% - 24px);max-height:40%}#detail{width:calc(100% - 24px);top:auto;bottom:12px;max-height:55%}}
+  #ctl-head{display:flex;align-items:flex-start;gap:8px}
+  #ctl-head h1{flex:1}
+  #ctl-toggle,.sheet-grip{display:none}
+
+  /* ---------------------------------------------------------------- phones and small tablets (and phones held sideways) */
+  @media (max-width:800px), (max-height:520px){
+    #controls{top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;width:auto;max-height:calc(100% - 16px - env(safe-area-inset-top));padding:10px 12px;border-radius:8px}
+    #controls h1{font-size:16px}
+    #ctl-toggle{display:flex;align-items:center;gap:6px;flex:none;font:inherit;font-size:14px;min-height:40px;padding:0 12px;background:var(--ink);color:var(--paper);border:0;border-radius:20px;cursor:pointer}
+    #ctl-toggle .n{font-size:12px;opacity:.8}
+    #controls.collapsed > :not(#ctl-head):not(#search):not(#results){display:none}
+    #controls.collapsed #results:empty{display:none}
+    #controls:not(.collapsed){max-height:min(78vh, calc(100% - 16px))}
+    #controls h2{margin-top:12px}
+    #controls label{font-size:15px;min-height:36px;margin:0}
+    #controls input[type=checkbox]{width:20px;height:20px;flex:none}
+    #search,.yrow input[type=number]{font-size:16px;padding:9px 10px}   /* 16px: no iOS auto-zoom on focus */
+    #search{margin-top:8px}
+    #results{max-height:40vh;font-size:15px}
+    #results li{padding:9px 6px;border-bottom:1px dotted var(--rule)}
+    .btn{padding:11px 10px;font-size:15px}
+    .yjump button{padding:7px 9px;font-size:13px}
+    #controls input[type=range]{height:28px}
+
+    /* detail = bottom sheet */
+    #detail{left:0;right:0;bottom:0;top:auto;width:auto;max-height:62vh;border-radius:14px 14px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 18px rgba(43,33,24,.3)}
+    #detail.tall{max-height:calc(100% - 70px)}
+    .sheet-grip{display:block;position:sticky;top:0;z-index:2;height:22px;background:var(--paper);cursor:grab;touch-action:none}
+    .sheet-grip::after{content:"";position:absolute;left:50%;top:8px;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:var(--rule)}
+    #detail .close{position:absolute;top:6px;right:6px;margin:0;width:40px;height:40px;font-size:20px;line-height:36px;z-index:3}
+    #detail .portrait{max-height:190px}
+    #detail .body{padding:8px 16px 18px}
+    #detail h3{font-size:19px;padding-right:36px}
+    #detail .sens{font-size:15px}
+    #detail .list-w{padding:10px 4px}
+
+    /* touch targets */
+    .wm.noimg{width:32px;height:32px;font-size:10px}
+    .wm:hover{transform:none}
+    .sitem{height:38px;border-radius:19px}
+    .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{display:none}   /* pinch to zoom instead */
+    .maplibregl-ctrl-attrib.maplibregl-compact{margin:0 8px 8px 0}
+    #notice{bottom:auto;top:90px;width:calc(100% - 32px);text-align:center}
+  }
+  /* phone held sideways: filters top-left, details as a right-hand side panel */
+  @media (max-height:520px) and (min-width:560px){
+    #controls{right:auto;width:min(360px,44%);left:calc(8px + env(safe-area-inset-left))}
+    #detail,#detail.tall{left:auto;top:8px;right:calc(8px + env(safe-area-inset-right));bottom:8px;width:min(430px,52%);max-height:none;border-radius:8px;border-bottom:1px solid var(--rule);padding-bottom:0}
+    .sheet-grip{display:none}
+    #detail .portrait{max-height:140px}
+  }
 </style>
 </head>
 <body>
 <div id="map"></div>
 
 <div id="controls" class="panel">
-  <h1>Les femmes de <i>La Bonne Parole</i>, 1925</h1>
+  <div id="ctl-head"><h1>Les femmes de <i>La Bonne Parole</i>, 1925</h1>
+    <button id="ctl-toggle" aria-expanded="false" aria-controls="controls">Filtres <span class="n" aria-hidden="true">▾</span></button></div>
   <p class="sub">Organe de la Fédération nationale Saint-Jean-Baptiste — onze numéros, janvier à décembre 1925</p>
   <div class="stat" id="stat"></div>
 
@@ -138,7 +190,7 @@
   <button class="btn" id="show-about">À propos, sources et limites</button>
 </div>
 
-<div id="detail" class="panel"><button class="close" aria-label="Fermer">×</button><div id="detail-inner"></div></div>
+<div id="detail" class="panel"><div class="sheet-grip" aria-hidden="true"></div><button class="close" aria-label="Fermer">×</button><div id="detail-inner"></div></div>
 <div id="notice" class="panel"></div>
 
 <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
@@ -345,8 +397,50 @@ for (const [v,t] of [[1640,'1640 · Ville-Marie'],[1700,'1700'],[1850,'1850'],[1
 
 // ---------------------------------------------------------------- panels
 const detail = $('#detail'), inner = $('#detail-inner');
-detail.querySelector('.close').onclick = () => { detail.style.display='none'; selected=null; document.querySelectorAll('.wm.sel').forEach(e=>e.classList.remove('sel')); };
-function open(html){ inner.innerHTML = html; detail.style.display='block'; detail.scrollTop=0; }
+function closeDetail(){ detail.style.display='none'; selected=null; document.querySelectorAll('.wm.sel').forEach(e=>e.classList.remove('sel')); sheetPadding(); }
+detail.querySelector('.close').onclick = closeDetail;
+function open(html){
+  inner.innerHTML = html; detail.style.display='block'; detail.scrollTop=0;
+  if (isMobile()) { collapseControls(true); detail.classList.remove('tall'); requestAnimationFrame(sheetPadding); }
+}
+// ---------------------------------------------------------------- small screens
+const mq = window.matchMedia('(max-width: 800px), (max-height: 520px)');
+const mqSide = window.matchMedia('(max-height: 520px) and (min-width: 560px)');
+const isMobile = () => mq.matches;
+const ctl = $('#controls'), tog = $('#ctl-toggle');
+function collapseControls(c){
+  ctl.classList.toggle('collapsed', c); tog.setAttribute('aria-expanded', String(!c));
+  tog.querySelector('.n').textContent = c ? '▾' : '▴';
+}
+tog.onclick = () => { const c = !ctl.classList.contains('collapsed'); collapseControls(c);
+  if (!c && detail.style.display !== 'none') closeDetail(); };
+// keep the selected pin visible above the bottom sheet
+function sheetPadding(){
+  const open = isMobile() && detail.style.display !== 'none';
+  if (mqSide.matches) map.setPadding({top: 0, bottom: 0, left: 0, right: open ? detail.offsetWidth + 8 : 0});
+  else map.setPadding({top: isMobile() ? ctl.offsetHeight + 8 : 0, bottom: open ? detail.offsetHeight : 0, left: 0, right: 0});
+}
+function applyLayout(){
+  collapseControls(isMobile());
+  if (isMobile()) document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+  sheetPadding();
+}
+mq.addEventListener('change', applyLayout);
+mqSide.addEventListener('change', applyLayout);
+map.once('load', applyLayout);
+applyLayout();
+// drag the grip: up = taller sheet, down = close
+(() => {
+  const grip = detail.querySelector('.sheet-grip'); let y0 = null;
+  grip.addEventListener('pointerdown', e => { y0 = e.clientY; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointerup', e => {
+    if (y0 === null) return; const dy = e.clientY - y0; y0 = null;
+    if (dy > 60) { if (detail.classList.contains('tall')) detail.classList.remove('tall'); else closeDetail(); }
+    else if (dy < -40) detail.classList.add('tall');
+    else detail.classList.toggle('tall');
+    requestAnimationFrame(sheetPadding);
+  });
+})();
 
 function occHtml(w){
   if (!w.occ.length) return '<p class="site">Aucune occurrence détaillée.</p>';
@@ -401,8 +495,16 @@ window.showWoman = function(wid, sk){
   if (w.bio) h += `<h4>Notice</h4><p class="bio">${esc(w.bio)}${w.bio_source?` <small>(${esc(w.bio_source)})</small>`:''}</p>`;
   h += linksHtml(w) + '</div>';
   open(h);
+  if (site && isMobile()) requestAnimationFrame(() => {   // pin hidden behind the sheet or the header? bring it into view
+    const pt = map.project([site.lon, site.lat]);
+    const hidden = mqSide.matches ? pt.x > window.innerWidth - detail.offsetWidth - 30
+                                  : (pt.y > window.innerHeight - detail.offsetHeight - 30 || pt.y < ctl.offsetHeight + 20);
+    if (hidden) map.easeTo({center:[site.lon, site.lat], duration: 500});
+  });
 };
-window.flyTo = function(sk){ const s=D.sites[sk]; map.flyTo({center:[s.lon,s.lat], zoom: Math.max(map.getZoom(), s.groupe==='montreal'?14:9)}); };
+window.flyTo = function(sk){ const s=D.sites[sk];
+  // wait two frames so the bottom-sheet padding (set when the panel opens) is applied first
+  requestAnimationFrame(() => requestAnimationFrame(() => map.flyTo({center:[s.lon,s.lat], zoom: Math.max(map.getZoom(), s.groupe==='montreal'?14:9)}))); };
 
 function wRow(wid, sk){
   const w = D.women[wid];
@@ -453,7 +555,8 @@ $('#search').oninput = () => {
 };
 $('#go-mtl').onclick = () => map.flyTo({center:[-73.567,45.512], zoom:12.6});
 $('#go-par').onclick = () => map.flyTo({center:[2.335,48.858], zoom:12.3});
-$('#go-world').onclick = () => map.flyTo({center:[-30,40], zoom:2.2});
+$('#go-world').onclick = () => map.flyTo({center:[-30,40], zoom: isMobile() ? 1 : 2.2});
+for (const b of ['#go-mtl','#go-par','#go-world']) $(b).addEventListener('click', () => { if (isMobile()) collapseControls(true); });
 map.on('click', () => {});
 </script>
 </body>
