@@ -262,6 +262,13 @@ def city_site(ville):
              f"La revue ne donne pour ces femmes que la ville ({ville}) : l'épingle marque le centre historique, pas une adresse.",
              'montreal' if ville == 'Montréal' else 'monde')
     return key
+# women with no place in the spreadsheet whose city can be inferred from the journal itself
+INFER_VILLE = {
+    'jules hone': ('Montréal', "elle donne à la souscription de la FNSJB recueillie par les équipes de quêteuses des paroisses de Montréal (juillet-août)."),
+    'b lemoyne': ('Montréal', "elle signe l'illustration de couverture de chaque numéro de cette revue montréalaise et illustre son feuilleton."),
+    'juliette lavergne': ('Montréal', "collaboratrice régulière de la revue montréalaise (causerie « Lamartine », « Carnet bibliographique », conte de Noël)."),
+    'adine maurault': ('Montréal', "elle signe deux articles d'action sociale de la revue montréalaise (« Le logement », « Patronages »)."),
+}
 # precise establishments already in the gazetteer
 LIEU_SITE = {'Monastère des Ursulines de Québec': 'ursulines', "Crèche d'Youville (Sœurs Grises)": 'youville'}
 
@@ -385,6 +392,10 @@ for _, r in ok.iterrows():
         woman(pid); pins.append(dict(w=pid, s='fnsjb', sens=default_sens(pid, 'fnsjb'))); pinned_ids.add(pid)
     elif r['lieu_principal'] in LIEU_SITE:
         woman(pid); pins.append(dict(w=pid, s=LIEU_SITE[r['lieu_principal']], sens=default_sens(pid, LIEU_SITE[r['lieu_principal']]))); pinned_ids.add(pid)
+    elif pid in INFER_VILLE:
+        # no place in the spreadsheet; city inferred from the journal context (stated in the popup)
+        ville, why = INFER_VILLE[pid]
+        woman(pid); pins.append(dict(w=pid, s=city_site(ville), sens=f"Aucun lieu n'est donné pour elle ; {ville} est déduit : {why}", vague=True)); pinned_ids.add(pid)
     elif r['ville'] and r['ville'] in VILLES:
         # only a city/town is known: pinned at the city, hidden unless the "ville seulement" filter is on
         sk = city_site(r['ville'])

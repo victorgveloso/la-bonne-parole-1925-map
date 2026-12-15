@@ -40,6 +40,10 @@ jobs:
           cp index.html data.js georef_*.js _site/
           cp -r portraits _site/
           touch _site/.nojekyll
+          # cache-busting: browsers must not pair a new index.html with an old data.js
+          v=${GITHUB_SHA::7}
+          sed -i -E "s#src=\"(data\.js|georef_[a-z0-9_]+\.js)\"#src=\"\1?v=$v\"#g" _site/index.html
+          grep -o 'src="[a-z_0-9]*\.js?v=[0-9a-f]*"' _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
