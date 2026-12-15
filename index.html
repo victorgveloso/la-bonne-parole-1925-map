@@ -423,8 +423,8 @@ $('#show-unplaced').textContent = `Femmes sans lieu cartographiable (${D.unplace
 $('#show-unplaced').onclick = () => {
   const byOcc = (a,b)=>D.women[b].occ.length - D.women[a].occ.length;
   const none = [...D.unplaced].sort(byOcc), vague = [...VAGUE].sort(byOcc);
-  let h = `<div class="body"><h3>Sans lieu cartographiable</h3><p class="site">Femmes identifiées dans la revue sans aucun lieu (simple mention, souvent une signature ou un don). Classées par nombre de mentions.</p>` + none.map(id=>wRow(id)).join('');
-  h += `<h4>Lieu connu à la ville près seulement (${vague.length})</h4><p class="site">La revue ne les rattache qu'à une ville (le plus souvent « Montréal »). Cochez « Lieu connu à la ville près seulement » pour les voir au centre historique de leur ville ; ce point n'est pas une adresse.</p>` + vague.map(id=>wRow(id)).join('');
+  let h = `<div class="body"><h3>Sans lieu cartographiable</h3><p class="site">Femmes identifiées dans la revue pour lesquelles on ne connaît aucun lieu, même pas une ville : autrices recensées dans le « Carnet bibliographique », signatures sous pseudonyme, personnages de la causerie « Lamartine ». Classées par nombre de mentions.</p>` + none.map(id=>wRow(id)).join('');
+  h += `<h4>Lieu connu à la ville près seulement (${vague.length})</h4><p class="site">La revue ne les rattache qu'à une ville, le plus souvent « Montréal », lieu imprécis le plus fréquent du corpus. Pour quatre collaboratrices et donatrices sans lieu dans les données, Montréal est déduit du contexte (c'est indiqué dans leur fiche). Cochez « Lieu connu à la ville près seulement » pour les voir au centre historique de leur ville ; ce point n'est pas une adresse.</p>` + vague.map(id=>wRow(id)).join('');
   open(h + '</div>');
 };
 
