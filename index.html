@@ -273,10 +273,15 @@ function render(){
   for (const g of groups){
     const allPins = g.flatMap(s=>s.pins);
     if (g.length > 1){
-      // merged bubble: zoom in on click
-      const lon = g.reduce((a,s)=>a+s.site.lon,0)/g.length, lat = g.reduce((a,s)=>a+s.site.lat,0)/g.length;
-      const el = bubble(allPins, `${allPins.length}`);
-      el.title = `${allPins.length} mentions — ${g.length} lieux (cliquer pour zoomer)`;
+      // merged bubble: drawn on the site with the most pins (an average of the sites can fall in the wrong country),
+      // labelled with distinct women, not pins; the tooltip names every place it gathers
+      const main = g.reduce((a,b)=> b.pins.length > a.pins.length ? b : a);
+      const lon = main.site.lon, lat = main.site.lat;
+      const nW = new Set(allPins.map(p=>p.w)).size;
+      const el = bubble(allPins, `${nW} · ${g.length} lieux`);
+      const short = s => s.site.nom.split(' — ')[0].replace(/ \(ville seulement\)/,'');
+      el.title = `${nW} femme${nW>1?'s':''} — ${g.length} lieux regroupés à cette échelle : ` +
+        g.slice().sort((a,b)=>b.pins.length-a.pins.length).map(s=>`${short(s)} (${new Set(s.pins.map(p=>p.w)).size})`).join(', ') + ' — cliquer pour zoomer';
       el.onclick = ev => { ev.stopPropagation();
         const b = new maplibregl.LngLatBounds(); g.forEach(s=>b.extend([s.site.lon,s.site.lat]));
         map.fitBounds(b, {padding:140, maxZoom: Math.max(z+3, 13)}); };
