@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les femmes de La Bonne Parole, 1925 — carte</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
+<style>
+  :root{
+    --paper:#f4ecd8; --paper-2:#ebe0c4; --ink:#2b2118; --ink-2:#5b4a3a; --rule:#c9b78f;
+    --accent:#8a2f1d; --contemp:#8a2f1d; --histo:#3f5a6b; --approx:#a0762a;
+    --shadow:0 2px 10px rgba(43,33,24,.25);
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:var(--serif);color:var(--ink);background:var(--paper)}
+  #map{position:absolute;inset:0}
+  /* sepia tone on the basemap canvas only */
+  #map .maplibregl-canvas{filter:sepia(.35) saturate(.85) contrast(.97)}
+
+  .panel{position:absolute;z-index:3;background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow);border-radius:4px}
+  #controls{top:12px;left:12px;width:300px;max-height:calc(100% - 24px);overflow:auto;padding:14px 16px}
+  #controls h1{font-size:19px;line-height:1.2;margin:0 0 2px;font-weight:600;letter-spacing:.2px}
+  #controls .sub{font-size:13px;color:var(--ink-2);margin:0 0 10px;font-style:italic}
+  #controls h2{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--ink-2);margin:14px 0 6px;font-weight:600;border-top:1px solid var(--rule);padding-top:10px}
+  #controls label{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0;cursor:pointer}
+  #controls input[type=range]{width:100%}
+  #search{width:100%;padding:6px 8px;font:inherit;font-size:14px;border:1px solid var(--rule);background:#fffaf0;border-radius:3px}
+  #results{list-style:none;margin:4px 0 0;padding:0;max-height:180px;overflow:auto;font-size:13.5px}
+  #results li{padding:3px 4px;cursor:pointer;border-radius:3px}
+  #results li:hover{background:var(--paper-2)}
+  .btn{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:#fffaf0;border:1px solid var(--rule);border-radius:3px;padding:6px 8px;margin:4px 0;cursor:pointer;color:var(--ink)}
+  .btn:hover{background:var(--paper-2)}
+  .legend{font-size:13px;color:var(--ink-2)}
+  .legend div{display:flex;align-items:center;gap:8px;margin:4px 0}
+  .sw{width:16px;height:16px;border-radius:50%;border:3px solid;background:#fff;flex:none}
+  .stat{font-size:13px;color:var(--ink-2)}
+
+  #detail{top:12px;right:12px;width:390px;max-height:calc(100% - 24px);overflow:auto;padding:0;display:none}
+  #detail .close{position:sticky;top:0;float:right;margin:8px;background:var(--paper);border:1px solid var(--rule);border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:16px;line-height:24px;color:var(--ink)}
+  #detail .body{padding:16px 18px 18px}
+  #detail .portrait{width:100%;max-height:300px;object-fit:contain;background:var(--paper-2);display:block;border-bottom:1px solid var(--rule)}
+  #detail .credit{font-size:11px;color:var(--ink-2);padding:3px 18px 0}
+  #detail h3{margin:6px 0 2px;font-size:21px;line-height:1.2}
+  #detail .imprime{font-size:13px;color:var(--ink-2);font-style:italic;margin-bottom:6px}
+  #detail .dates{font-size:13px;color:var(--ink-2)}
+  #detail .tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:2px 6px;border-radius:2px;color:#fff;margin:6px 4px 0 0}
+  #detail h4{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--ink-2);margin:16px 0 6px;border-top:1px solid var(--rule);padding-top:10px}
+  #detail .sens{font-size:15.5px;line-height:1.45;background:#fffaf0;border-left:3px solid var(--accent);padding:8px 10px;margin:0}
+  #detail .site{font-size:14px;line-height:1.4}
+  #detail .site b{display:block;margin-bottom:2px}
+  #detail .prec{font-size:12px;color:var(--approx);font-style:italic}
+  #detail ul.occ{padding-left:16px;margin:0;font-size:13.5px;line-height:1.4}
+  #detail ul.occ li{margin-bottom:5px}
+  #detail .bio{font-size:14px;line-height:1.45}
+  #detail a{color:var(--accent)}
+  #detail .others a{cursor:pointer;text-decoration:underline}
+  #detail .list-w{display:flex;gap:10px;align-items:center;padding:6px 4px;border-bottom:1px dotted var(--rule);cursor:pointer}
+  #detail .list-w:hover{background:var(--paper-2)}
+  #detail .list-w img,#detail .list-w .ph{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--contemp);background:#fff}
+  #detail .list-w .ph{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-2)}
+  #detail .list-w small{display:block;color:var(--ink-2);font-size:12px}
+
+  /* markers */
+  .wm{width:40px;height:40px;border-radius:50%;border:3px solid var(--contemp);background:#fffaf0 center/cover no-repeat;box-shadow:var(--shadow);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ink);transition:transform .12s}
+  .wm.histo{border-color:var(--histo)}
+  .wm.approx{border-style:dashed}
+  .wm.noimg{width:24px;height:24px;font-size:9px;border-width:2px}
+  .wm:hover{transform:scale(1.25);z-index:5}
+  .wm.unk{opacity:.45;filter:grayscale(1)}
+  .yrow{display:flex;gap:8px;align-items:center}
+  .yrow input[type=number]{width:64px;font:inherit;font-size:14px}
+  .yjump{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+  .yjump button{font:inherit;font-size:12px;background:#fffaf0;border:1px solid var(--rule);border-radius:3px;padding:2px 6px;cursor:pointer;color:var(--ink)}
+  .ynote{font-size:12px;color:var(--ink-2);margin:2px 0 4px}
+  .age{font-size:13px;font-style:italic;margin:2px 0 6px}
+  .wm.sel{outline:3px solid #f2c14e;outline-offset:1px}
+  .sitem{min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:var(--ink);color:var(--paper);border:2px solid var(--paper);box-shadow:var(--shadow);display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+  .sitem .faces{display:flex}
+  .sitem .faces span{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--paper);margin-left:-7px;background:#ddd center/cover no-repeat}
+  .sitem .faces span:first-child{margin-left:0}
+  .landmark{width:14px;height:14px;background:var(--ink);transform:rotate(45deg);border:2px solid var(--paper);box-shadow:var(--shadow);cursor:pointer}
+  .anchor{width:8px;height:8px;border-radius:50%;background:var(--ink);border:1.5px solid var(--paper)}
+  .anchor.approx{background:var(--approx)}
+  .maplibregl-popup-content{font-family:var(--serif);background:var(--paper);color:var(--ink);font-size:13px;padding:6px 10px}
+  .maplibregl-popup-tip{border-top-color:var(--paper)!important}
+  .maplibregl-ctrl-attrib{font-family:var(--serif);background:rgba(244,236,216,.85)!important}
+  #notice{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;font-size:13px;padding:6px 12px;display:none}
+  @media (max-width:800px){#controls{width:calc(100% - 24px);max-height:40%}#detail{width:calc(100% - 24px);top:auto;bottom:12px;max-height:55%}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="controls" class="panel">
+  <h1>Les femmes de <i>La Bonne Parole</i>, 1925</h1>
+  <p class="sub">Organe de la Fédération nationale Saint-Jean-Baptiste — onze numéros, janvier à décembre 1925</p>
+  <div class="stat" id="stat"></div>
+
+  <h2>Chercher une femme</h2>
+  <input id="search" type="search" placeholder="Nom (ex. Gérin-Lajoie, Lefebvre…)" autocomplete="off">
+  <ul id="results"></ul>
+
+  <h2>Afficher</h2>
+  <label><input type="checkbox" id="f-contemp" checked> Contemporaines (vivantes en 1925)</label>
+  <label><input type="checkbox" id="f-histo" checked> Figures historiques évoquées</label>
+  <label><input type="checkbox" id="f-approx" checked> Positions approximatives</label>
+  <label><input type="checkbox" id="f-vague"> <span>Lieu connu à la ville près seulement (<span id="n-vague"></span>)</span></label>
+
+  <h2>Vivantes en…</h2>
+  <label><input type="checkbox" id="y-on"> Filtrer par année</label>
+  <div class="yrow"><input type="range" id="y" min="1400" max="1985" value="1925" disabled aria-label="Année"><input type="number" id="y-n" min="1400" max="1985" value="1925" disabled aria-label="Année"></div>
+  <div class="yjump" id="y-jump"></div>
+  <label><input type="checkbox" id="y-unk" disabled> <span>Montrer en gris les femmes aux dates inconnues</span></label>
+  <div class="ynote" id="y-note"></div>
+
+  <h2>Fond de carte</h2>
+  <label><input type="checkbox" id="l-ohm" checked> <span>Monde au 1<sup>er</sup> juillet 1925 (OpenHistoricalMap)</span></label>
+  <label><input type="checkbox" id="l-mtl" checked> <span>Plan de Montréal, 1924 (Rand McNally)</span></label>
+  <input type="range" id="l-mtl-op" min="0" max="100" value="80" aria-label="Opacité du plan de 1924">
+  <label><input type="checkbox" id="l-par" checked> <span>Plan de Paris, 1925 (Joly-Leconte)</span></label>
+  <input type="range" id="l-par-op" min="0" max="100" value="80" aria-label="Opacité du plan de Paris 1925">
+  <button class="btn" id="go-mtl">Zoomer sur Montréal</button>
+  <button class="btn" id="go-par">Zoomer sur Paris</button>
+  <button class="btn" id="go-world">Vue du monde</button>
+
+  <h2>Légende</h2>
+  <div class="legend">
+    <div><span class="sw" style="border-color:var(--contemp)"></span> femme active ou citée en 1925</div>
+    <div><span class="sw" style="border-color:var(--histo)"></span> figure historique évoquée</div>
+    <div><span class="sw" style="border-color:var(--contemp);border-style:dashed"></span> position approximative</div>
+    <div><span class="sitem" style="height:22px;min-width:22px;font-size:11px;padding:0 6px">12</span> plusieurs femmes au même lieu</div>
+    <div><span class="landmark" style="display:inline-block;margin:0 4px"></span>&nbsp;repère de 1925</div>
+  </div>
+
+  <h2>Plus</h2>
+  <button class="btn" id="show-unplaced"></button>
+  <button class="btn" id="show-about">À propos, sources et limites</button>
+</div>
+
+<div id="detail" class="panel"><button class="close" aria-label="Fermer">×</button><div id="detail-inner"></div></div>
+<div id="notice" class="panel"></div>
+
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@openhistoricalmap/maplibre-gl-dates@1.3.0/index.js"></script>
+<script src="data.js"></script>
+<script src="georef_montreal_1924.js"></script>
+<script src="georef_paris_1925.js"></script>
+<script type="module">
+const D = window.DATA;
+const DATE = '1925-07-01';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MOIS = {'1925-01':'janvier','1925-02':'février','1925-03':'mars','1925-04':'avril','1925-05':'mai','1925-06':'juin','1925-07-08':'juillet-août','1925-09':'septembre','1925-10':'octobre','1925-11':'novembre','1925-12':'décembre'};
+const APPROX = new Set(['approx','rue','paroisse','quartier','ville','village','region']);
+const initials = n => n.replace(/\(.*?\)|\[.*?\]/g,'').replace(/\b(Mme|Mlle|Mlles|Madame|Mesdames|Miss|Lady|La|Le|Sœur|de|du|des|d')\b\.?/gi,'').trim().split(/[\s.-]+/).filter(Boolean).slice(-2).map(x=>x[0]).join('').toUpperCase();
+
+// ---------------------------------------------------------------- map
+const map = new maplibregl.Map({
+  container: 'map',
+  style: 'https://www.openhistoricalmap.org/map-styles/main/main.json',
+  center: [-73.567, 45.512], zoom: 12.6, maxPitch: 0, hash: false,
+  attributionControl: false,
+});
+window.map = map;
+map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'bottom-right');
+map.addControl(new maplibregl.ScaleControl({unit:'metric'}), 'bottom-left');
+map.addControl(new maplibregl.AttributionControl({compact:true, customAttribution:
+  '<a href="https://www.openhistoricalmap.org/copyright" target="_blank">OpenHistoricalMap</a> (date : 1925-07-01) · '+
+  'Plan de Montréal 1924 : <a href="https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~201811~3000718" target="_blank">David Rumsey Map Collection</a> · '+
+  'Plan de Paris 1925 : <a href="https://purl.stanford.edu/sq074pg5236" target="_blank">Stanford University Libraries</a> (domaine public) · plans géoréférencés avec <a href="https://allmaps.org" target="_blank">Allmaps</a> · '+
+  'Données : <i>La Bonne Parole</i> 1925 (BAnQ)'}));
+
+map.once('styledata', () => { try { map.filterByDate(DATE); } catch(e){ console.warn('date filter', e); } });
+
+// ------------------------------------------------- historical city plans (Allmaps)
+const PLANS = [
+  { id:'mtl-1924', ann:()=>window.GEOREF_MTL_1924,  on:'#l-mtl', op:'#l-mtl-op', nom:'Le plan de Montréal de 1924', src:'la collection Rumsey' },
+  { id:'par-1925', ann:()=>window.GEOREF_PARIS_1925, on:'#l-par', op:'#l-par-op', nom:'Le plan de Paris de 1925', src:'Stanford' },
+];
+map.on('load', async () => {
+  let WarpedMapLayer;
+  try { ({ WarpedMapLayer } = await import('https://cdn.jsdelivr.net/npm/@allmaps/maplibre/+esm')); }
+  catch (e) { console.warn('Allmaps', e); notice("Les plans anciens (Montréal 1924, Paris 1925) n'ont pas pu être chargés : bibliothèque Allmaps inaccessible."); return; }
+  for (const P of PLANS) {
+    try {
+      P.layer = new WarpedMapLayer({ layerId: P.id });
+      map.addLayer(P.layer);
+      await P.layer.addGeoreferenceAnnotation(P.ann());
+      setPlanOpacity(P);
+    } catch (e) {
+      console.warn('Allmaps', P.id, e);
+      notice(`${P.nom} n'a pas pu être chargé (serveur IIIF de ${P.src}).`);
+    }
+  }
+});
+function setPlanOpacity(P){
+  if (!P.layer) return;
+  const on = $(P.on).checked, op = $(P.op).value/100;
+  try { P.layer.setLayerOptions({ visible: on, opacity: op }); }
+  catch(e){ try { P.layer.setOpacity(op); map.setLayoutProperty(P.id,'visibility', on?'visible':'none'); } catch(_){} }
+  map.triggerRepaint();
+}
+for (const P of PLANS) { $(P.on).onchange = () => setPlanOpacity(P); $(P.op).oninput = () => setPlanOpacity(P); }
+$('#l-ohm').onchange = () => {
+  const vis = $('#l-ohm').checked ? 'visible' : 'none';
+  for (const l of map.getStyle().layers) if (!PLANS.some(P => P.id === l.id)) map.setLayoutProperty(l.id, 'visibility', vis);
+};
+
+function notice(t){ const n=$('#notice'); n.textContent=t; n.style.display='block'; setTimeout(()=>n.style.display='none', 9000); }
+
+// ---------------------------------------------------------------- markers
+const bySite = {};
+for (const p of D.pins) (bySite[p.s] ||= []).push(p);
+const isHisto = p => D.women[p.w].historique;
+// ---------------------------------------------------------------- vivantes en…
+const yr = s => { const m = typeof s === 'string' && s.match(/^\s*(\d{1,4})/); return m ? +m[1] : null; };
+const yearOn = () => $('#y-on').checked;
+const year = () => +$('#y').value;
+// 'alive' | 'no' | 'unknown'. Without dates, a contemporary is attested alive in 1925 by the journal itself.
+function lifeStatus(w, Y){
+  const b = yr(w.naissance), d = yr(w.deces);
+  if ((b != null && Y < b) || (d != null && Y > d)) return 'no';
+  if (b != null && d != null) return 'alive';
+  if (!w.historique && Y === 1925) return 'alive';
+  return 'unknown';
+}
+const pinLife = p => yearOn() ? lifeStatus(D.women[p.w], year()) : 'alive';
+const visiblePin = p => {
+  const site = D.sites[p.s];
+  if (isHisto(p) ? !$('#f-histo').checked : !$('#f-contemp').checked) return false;
+  if (!$('#f-approx').checked && APPROX.has(site.prec)) return false;
+  if (p.vague && !$('#f-vague').checked) return false;
+  const life = pinLife(p);
+  if (life === 'no' || (life === 'unknown' && !$('#y-unk').checked)) return false;
+  return true;
+};
+
+let markers = [];
+let selected = null;
+function clear(){ markers.forEach(m=>m.remove()); markers=[]; }
+
+function womanEl(p){
+  const w = D.women[p.w], site = D.sites[p.s];
+  const el = document.createElement('div');
+  el.className = 'wm' + (w.historique?' histo':'') + (APPROX.has(site.prec)?' approx':'') + (w.portrait?'':' noimg') + (pinLife(p)==='unknown'?' unk':'');
+  if (w.portrait) el.style.backgroundImage = `url("${w.portrait.src}")`;
+  else el.textContent = initials(w.nom);
+  el.title = w.nom;
+  el.dataset.key = p.w + '|' + p.s;
+  if (selected === el.dataset.key) el.classList.add('sel');
+  el.addEventListener('click', ev => { ev.stopPropagation(); showWoman(p.w, p.s); });
+  return el;
+}
+
+function render(){
+  clear();
+  const z = map.getZoom();
+  // group sites that would overlap on screen
+  const sites = Object.keys(bySite).map(k => ({k, site:D.sites[k], pins:bySite[k].filter(visiblePin)})).filter(s=>s.pins.length);
+  const pts = sites.map(s => ({...s, px: map.project([s.site.lon, s.site.lat])}));
+  const used = new Set(), groups = [];
+  const R = 46;
+  for (let i=0;i<pts.length;i++){
+    if (used.has(i)) continue;
+    const g=[pts[i]]; used.add(i);
+    for (let j=i+1;j<pts.length;j++){
+      if (used.has(j)) continue;
+      if (Math.hypot(pts[i].px.x-pts[j].px.x, pts[i].px.y-pts[j].px.y) < R){ g.push(pts[j]); used.add(j); }
+    }
+    groups.push(g);
+  }
+  for (const g of groups){
+    const allPins = g.flatMap(s=>s.pins);
+    if (g.length > 1){
+      // merged bubble: zoom in on click
+      const lon = g.reduce((a,s)=>a+s.site.lon,0)/g.length, lat = g.reduce((a,s)=>a+s.site.lat,0)/g.length;
+      const el = bubble(allPins, `${allPins.length}`);
+      el.title = `${allPins.length} mentions — ${g.length} lieux (cliquer pour zoomer)`;
+      el.onclick = ev => { ev.stopPropagation();
+        const b = new maplibregl.LngLatBounds(); g.forEach(s=>b.extend([s.site.lon,s.site.lat]));
+        map.fitBounds(b, {padding:140, maxZoom: Math.max(z+3, 13)}); };
+      markers.push(new maplibregl.Marker({element:el}).setLngLat([lon,lat]).addTo(map));
+      continue;
+    }
+    const s = g[0], n = s.pins.length;
+    // site anchor
+    const a = document.createElement('div'); a.className = 'anchor' + (APPROX.has(s.site.prec)?' approx':'');
+    a.title = s.site.nom;
+    markers.push(new maplibregl.Marker({element:a}).setLngLat([s.site.lon,s.site.lat]).addTo(map));
+    if (n === 1){
+      markers.push(new maplibregl.Marker({element:womanEl(s.pins[0]), offset:[0,-26]}).setLngLat([s.site.lon,s.site.lat]).addTo(map));
+    } else if (n <= 9 || (z >= 15 && n <= 18)){
+      const r = 26 + n*4.2;
+      s.pins.forEach((p,i)=>{
+        const ang = -Math.PI/2 + i*2*Math.PI/n;
+        markers.push(new maplibregl.Marker({element:womanEl(p), offset:[Math.cos(ang)*r, Math.sin(ang)*r]}).setLngLat([s.site.lon,s.site.lat]).addTo(map));
+      });
+    } else {
+      const el = bubble(s.pins, `${n}`);
+      el.title = `${s.site.nom} — ${n} femmes`;
+      el.onclick = ev => { ev.stopPropagation(); showSite(s.k); };
+      markers.push(new maplibregl.Marker({element:el, offset:[0,-22]}).setLngLat([s.site.lon,s.site.lat]).addTo(map));
+    }
+  }
+  // landmarks without women
+  const lm = D.sites.monument;
+  const el = document.createElement('div'); el.className='landmark'; el.title = lm.nom;
+  el.onclick = ev => { ev.stopPropagation(); showSite('monument'); };
+  markers.push(new maplibregl.Marker({element:el}).setLngLat([lm.lon,lm.lat]).addTo(map));
+  const tot = D.pins.filter(visiblePin);
+  const nAlive = new Set(tot.filter(p=>pinLife(p)==='alive').map(p=>p.w)).size;
+  $('#y-note').textContent = yearOn() ? `${nAlive} femme${nAlive>1?'s':''} vivante${nAlive>1?'s':''} en ${year()} d'après les dates connues.` : '';
+  $('#stat').textContent = `${new Set(tot.map(p=>p.w)).size} femmes sur la carte, ${tot.length} lieux-mentions · ${D.unplaced.length} autres sans lieu cartographiable`;
+}
+function bubble(pins, label){
+  const el = document.createElement('div'); el.className='sitem';
+  const faces = pins.map(p=>D.women[p.w]).filter(w=>w.portrait).slice(0,3);
+  el.innerHTML = (faces.length?`<span class="faces">${faces.map(w=>`<span style="background-image:url('${w.portrait.src}')"></span>`).join('')}</span>`:'') + `<span>${label}</span>`;
+  return el;
+}
+map.on('load', render);
+map.on('zoomend', render);
+['#f-contemp','#f-histo','#f-approx','#f-vague','#y-unk'].forEach(s=>$(s).onchange=render);
+let lastShown = null, raf = 0;
+function setYear(v){
+  v = Math.max(1400, Math.min(1985, Math.round(+v || 1925)));
+  $('#y').value = v; $('#y-n').value = v;
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => { render(); if (lastShown && detail.style.display !== 'none') showWoman(...lastShown); });
+}
+$('#y-on').onchange = () => { const on = yearOn(); ['#y','#y-n','#y-unk'].forEach(s=>$(s).disabled=!on); setYear(year()); };
+$('#y').oninput = e => setYear(e.target.value);
+$('#y-n').onchange = e => setYear(e.target.value);
+for (const [v,t] of [[1640,'1640 · Ville-Marie'],[1700,'1700'],[1850,'1850'],[1900,'1900'],[1925,'1925'],[1950,'1950'],[1975,'1975']]){
+  const b = document.createElement('button'); b.textContent = t;
+  b.onclick = () => { if (!yearOn()) { $('#y-on').checked = true; $('#y-on').onchange(); } setYear(v); };
+  $('#y-jump').appendChild(b);
+}
+
+// ---------------------------------------------------------------- panels
+const detail = $('#detail'), inner = $('#detail-inner');
+detail.querySelector('.close').onclick = () => { detail.style.display='none'; selected=null; document.querySelectorAll('.wm.sel').forEach(e=>e.classList.remove('sel')); };
+function open(html){ inner.innerHTML = html; detail.style.display='block'; detail.scrollTop=0; }
+
+function occHtml(w){
+  if (!w.occ.length) return '<p class="site">Aucune occurrence détaillée.</p>';
+  return '<ul class="occ">' + w.occ.map(o => `<li><b>${esc(MOIS[o.num]||o.num)}${o.page?`, p. ${o.page}`:''}</b> — ${esc(o.texte||'')}${o.ctx?` : <span>${esc(o.ctx)}</span>`:''}${o.role?` <i>(${esc(o.role)})</i>`:''}</li>`).join('') + '</ul>';
+}
+function linksHtml(w){
+  const L = w.liens, out=[];
+  if (L.dcb) out.push(`<a href="${esc(L.dcb)}" target="_blank" rel="noopener">Dictionnaire biographique du Canada</a>`);
+  if (L.wikidata) out.push(`<a href="${esc(L.wikidata)}" target="_blank" rel="noopener">Wikidata</a>`);
+  if (L.wikipedia_fr) out.push(`<a href="${esc(L.wikipedia_fr)}" target="_blank" rel="noopener">Wikipédia (fr)</a>`);
+  if (L.wikipedia_en) out.push(`<a href="${esc(L.wikipedia_en)}" target="_blank" rel="noopener">Wikipedia (en)</a>`);
+  return out.length ? `<h4>Références</h4><p class="site">${out.join(' · ')}</p>` : '';
+}
+
+window.showWoman = function(wid, sk){
+  const w = D.women[wid];
+  lastShown = [wid, sk];
+  const mine = D.pins.filter(p=>p.w===wid);
+  const p = mine.find(x=>x.s===sk) || mine[0];
+  selected = p ? wid+'|'+p.s : null;
+  document.querySelectorAll('.wm').forEach(e=>e.classList.toggle('sel', e.dataset.key===selected));
+  const site = p ? D.sites[p.s] : null;
+  const por = w.portrait;
+  let h = '';
+  if (por) h += `<img class="portrait" src="${esc(por.src)}" alt="${esc(w.nom)}"><div class="credit">Portrait : <a href="${esc(por.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>${por.auteur?` — ${esc(por.auteur)}`:''}${por.licence?` (${esc(por.licence)})`:''}</div>`;
+  h += `<div class="body"><h3>${esc(w.nom)}</h3>`;
+  if (w.imprime && w.imprime !== w.nom) h += `<div class="imprime">Dans la revue : ${esc(w.imprime)}</div>`;
+  const dates = [w.naissance && `née ${w.naissance}`, w.deces && `morte ${w.deces}`].filter(Boolean).join(' — ');
+  if (dates) h += `<div class="dates">${esc(dates)}</div>`;
+  if (yearOn()){
+    const Y = year(), b = yr(w.naissance), d = yr(w.deces), st = lifeStatus(w, Y);
+    let a;
+    if (b != null && Y < b) a = `En ${Y}, elle n'est pas encore née (naissance dans ${b-Y} an${b-Y>1?'s':''}).`;
+    else if (d != null && Y > d) a = `En ${Y}, elle est morte depuis ${Y-d} an${Y-d>1?'s':''}.`;
+    else if (st === 'alive' && b != null) a = `En ${Y}, elle a environ ${Y-b} ans.`;
+    else if (st === 'alive') a = `En ${Y}, elle est vivante : la revue la mentionne cette année-là. Ses dates sont inconnues.`;
+    else a = `Dates inconnues : impossible de dire si elle vit en ${Y}.`;
+    h += `<div class="age">${esc(a)}</div>`;
+  }
+  h += `<span class="tag" style="background:${w.historique?'var(--histo)':'var(--contemp)'}">${w.historique?'figure historique':'contemporaine'}</span>`;
+  if (w.role_cat) h += `<span class="tag" style="background:var(--ink-2)">${esc(w.role_cat)}</span>`;
+  if (p){
+    h += `<h4>Ce que ce lieu représente pour elle</h4><p class="sens">${esc(p.sens)}</p>`;
+    h += `<h4>Le lieu en 1925</h4><div class="site"><b>${esc(site.nom)}</b><span class="prec">Précision : ${esc(site.prec_label)}</span><br>${esc(site.about)}</div>`;
+    const others = mine.filter(x=>x!==p);
+    if (others.length) h += `<p class="site others">Autres lieux : ${others.map(o=>`<a onclick="flyTo('${o.s}');showWoman(${JSON.stringify(wid).replace(/"/g,'&quot;')},'${o.s}')">${esc(D.sites[o.s].nom)}</a>`).join(' · ')}</p>`;
+  } else {
+    h += `<h4>Lieu</h4><p class="site">La revue ne la rattache à aucun lieu cartographiable avec assez de précision.</p>`;
+  }
+  if (w.roles) h += `<h4>Rôles dans la revue</h4><p class="site">${esc(w.roles)}</p>`;
+  h += `<h4>Dans <i>La Bonne Parole</i> (${w.occ.length} mention${w.occ.length>1?'s':''})</h4>${occHtml(w)}`;
+  if (w.bio) h += `<h4>Notice</h4><p class="bio">${esc(w.bio)}${w.bio_source?` <small>(${esc(w.bio_source)})</small>`:''}</p>`;
+  h += linksHtml(w) + '</div>';
+  open(h);
+};
+window.flyTo = function(sk){ const s=D.sites[sk]; map.flyTo({center:[s.lon,s.lat], zoom: Math.max(map.getZoom(), s.groupe==='montreal'?14:9)}); };
+
+function wRow(wid, sk){
+  const w = D.women[wid];
+  const img = w.portrait ? `<img src="${esc(w.portrait.src)}" alt="">` : `<span class="ph" style="border-color:${w.historique?'var(--histo)':'var(--contemp)'}">${esc(initials(w.nom))}</span>`;
+  const first = w.occ[0];
+  return `<div class="list-w" onclick="showWoman(${JSON.stringify(wid).replace(/"/g,'&quot;')}${sk?`,'${sk}'`:''})">${img}<div>${esc(w.nom)}<small>${esc(first?.role || w.role_cat || '')}</small></div></div>`;
+}
+window.showSite = function(sk){
+  const s = D.sites[sk], pins = (bySite[sk]||[]).filter(visiblePin);
+  let h = `<div class="body"><h3>${esc(s.nom)}</h3><span class="prec">Précision : ${esc(s.prec_label)}</span><p class="site">${esc(s.about)}</p>`;
+  if (pins.length) h += `<h4>${pins.length} femme${pins.length>1?'s':''} rattachée${pins.length>1?'s':''} à ce lieu</h4>` + pins.map(p=>wRow(p.w, sk)).join('');
+  open(h + '</div>');
+};
+
+const VAGUE = [...new Set(D.pins.filter(p=>p.vague).map(p=>p.w))];
+$('#n-vague').textContent = `${VAGUE.length} femmes`;
+$('#show-unplaced').textContent = `Femmes sans lieu cartographiable (${D.unplaced.length})`;
+$('#show-unplaced').onclick = () => {
+  const byOcc = (a,b)=>D.women[b].occ.length - D.women[a].occ.length;
+  const none = [...D.unplaced].sort(byOcc), vague = [...VAGUE].sort(byOcc);
+  let h = `<div class="body"><h3>Sans lieu cartographiable</h3><p class="site">Femmes identifiées dans la revue sans aucun lieu (simple mention, souvent une signature ou un don). Classées par nombre de mentions.</p>` + none.map(id=>wRow(id)).join('');
+  h += `<h4>Lieu connu à la ville près seulement (${vague.length})</h4><p class="site">La revue ne les rattache qu'à une ville (le plus souvent « Montréal »). Cochez « Lieu connu à la ville près seulement » pour les voir au centre historique de leur ville ; ce point n'est pas une adresse.</p>` + vague.map(id=>wRow(id)).join('');
+  open(h + '</div>');
+};
+
+$('#show-about').onclick = () => open(`<div class="body"><h3>À propos de la carte</h3>
+<h4>Corpus</h4><p class="site">Onze numéros de <i>La Bonne Parole</i> (janvier à décembre 1925, juillet-août réunis), numérisés par BAnQ. Les femmes, leurs rôles, les contextes et les lieux viennent du tableau <code>data/femmes_BonneParole_1925.xlsx</code> (feuilles <i>femmes</i>, <i>lieux</i>, <i>occurrences_femmes</i>). Ne sont retenues que les femmes réelles et identifiées. Les personnages de fiction, les types illustratifs, les anonymes et la Vierge Marie sont exclus.</p>
+<h4>Choix des lieux</h4><p class="site">Chaque épingle relie une femme à un lieu que la revue lui associe : adresse imprimée, siège d'association, paroisse où elle enseigne ou quête, ville d'un congrès. Les membres du bureau de la FNSJB sont placées à la maison de la Fédération, 443, rue Sherbrooke Est, angle Saint-André, siège à partir de mai 1925. Le Monument-National, siège jusqu'en avril, figure comme repère. Les lieux tirés seulement des biographies (Wikipédia, DCB) ne sont pas cartographiés. Les femmes que la revue ne rattache qu'à une ville (surtout « Montréal ») sont placées au centre historique de cette ville, mais masquées par défaut : la case « Lieu connu à la ville près seulement » les affiche. Les femmes mortes avant 1925 sont comptées comme figures historiques.</p>
+<h4>Fidélité à 1925</h4><p class="site">Le fond de carte est OpenHistoricalMap filtré au 1<sup>er</sup> juillet 1925 : frontières, noms et bâti tels que les contributrices et contributeurs d'OHM les ont saisis pour cette date. La couverture est inégale : excellente pour les frontières, plus mince pour les rues de 1925. À Montréal, il est complété par le plan Rand McNally de 1924 (<i>Commercial Atlas of America</i>, collection David Rumsey). Ce plan est géoréférencé par une transformation affine sur 20 points de contrôle (repères de 1924 encore identifiables). L'erreur moyenne est d'environ 90 m : il donne l'ambiance et les repères de l'époque (gares Windsor et Viger, Université Laval à Montréal, parc Lafontaine…), pas une précision cadastrale. À Paris, le fond est le <i>Plan commode de Paris, métropolitain et Nord-Sud</i> (L. Joly, J. Leconte successeur, gravé par E. Dufrénoy, 1925 ; Stanford University Libraries, domaine public), au 1:16 000. Il montre les arrondissements, le métro et le Nord-Sud de 1925, et les fortifications encore debout. Il est calé sur 22 repères (places, monuments, gares) avec une erreur moyenne d'environ 60 m. Aucun plan de Trois-Rivières des années 1920 n'est disponible en ligne dans un format superposable ; les six épingles de Trois-Rivières restent au niveau de la ville.</p>
+<h4>Adresses et numérotation</h4><p class="site">Les numéros civiques de 1925 ne sont pas ceux d'aujourd'hui. Montréal renumérote ses rues nord-sud en 1924 et ses rues est-ouest dans les années suivantes. Une carte de membre de la FNSJB conservée au DCB porte « 853-est, rue Sherbrooke », probablement la même maison après la renumérotation. Les adresses personnelles (rue Saint-Paul, Saint-Denis, Saint-Hubert, Hutchison, boulevard Saint-Joseph) sont donc placées approximativement, en pointillé. Les annuaires Lovell de 1925-1926 (BAnQ) permettraient de les fixer.</p>
+<h4>Portraits</h4><p class="site">Les photographies viennent de Wikidata (propriété P18) ou de l'image principale de l'article Wikipédia, via Wikimedia Commons. Auteur et licence sont indiqués sous chaque portrait. Les femmes sans portrait connu sont représentées par leurs initiales.</p>
+<h4>Construction</h4><p class="site">Données assemblées le ${esc(D.built)}. Carte : MapLibre GL, OpenHistoricalMap, maplibre-gl-dates, Allmaps.</p></div>`);
+
+// search
+$('#search').oninput = () => {
+  const q = $('#search').value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
+  const ul = $('#results'); ul.innerHTML='';
+  if (q.length < 2) return;
+  const norm = s => (s||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+  const hits = Object.values(D.women).filter(w => norm(w.nom).includes(q) || norm(w.imprime).includes(q)).slice(0,30);
+  for (const w of hits){
+    const li = document.createElement('li');
+    const p = D.pins.find(x=>x.w===w.id);
+    li.textContent = w.nom + (p ? '' : ' (sans lieu)');
+    li.onclick = () => { if (p) flyTo(p.s); showWoman(w.id, p?.s); };
+    ul.appendChild(li);
+  }
+};
+$('#go-mtl').onclick = () => map.flyTo({center:[-73.567,45.512], zoom:12.6});
+$('#go-par').onclick = () => map.flyTo({center:[2.335,48.858], zoom:12.3});
+$('#go-world').onclick = () => map.flyTo({center:[-30,40], zoom:2.2});
+map.on('click', () => {});
+</script>
+</body>
+</html>
