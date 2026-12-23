@@ -1,0 +1,506 @@
+id,personne,statut,lieu,niveau,source,numero,page,ville,province,pays
+gouin,Alice Amos (lady Gouin),réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+caroline dessaulles beique,Caroline Dessaulles-Béique,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+caroline dessaulles beique,Caroline Dessaulles-Béique,réel,Saint-Hyacinthe,ville,wikipedia,,,Montréal,Québec,Canada
+antonia nantel david,Antonia Nantel-David,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+antonia nantel david,Antonia Nantel-David,réel,Montréal,ville,wikipedia,,,Montréal,Québec,Canada
+therese casgrain,Thérèse Forget-Casgrain,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+therese casgrain,Thérèse Forget-Casgrain,réel,Montréal,ville,wikipedia,,,Montréal,Québec,Canada
+marie lacoste gerin lajoie,Marie Lacoste Gérin-Lajoie,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+marie lacoste gerin lajoie,Marie Lacoste Gérin-Lajoie,réel,Hochelaga,quartier,texte,1925-03,5,Montréal,Québec,Canada
+marie lacoste gerin lajoie,Marie Lacoste Gérin-Lajoie,réel,Montréal,ville,dcb,,,Montréal,Québec,Canada
+marie lacoste gerin lajoie,Marie Lacoste Gérin-Lajoie,réel,"Maison de la Fédération nationale Saint-Jean-Baptiste, 443 rue Sherbrooke Est",établissement,texte,1925-11,3,Montréal,Québec,Canada
+t bruneau,Mme T. Bruneau,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+alfred thibaudeau,Mme Alf. Thibaudeau (prob. Mme Alfred Thibodeau),réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+alfred thibaudeau,Mme Alf. Thibaudeau (prob. Mme Alfred Thibodeau),réel,Rome,ville,texte,1925-05,4,Montréal,Québec,Canada
+g lemoyne,Georgette LeMoyne,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+m r boulais,Mlle M.-R. Boulais,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+s renaud,S. Renauld (Mlle S. Renauld),réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+s renaud,S. Renauld (Mlle S. Renauld),réel,paroisse Saint-Pierre (Montréal),quartier,texte,1925-07-08,5,Montréal,Québec,Canada
+d n germain,Mme D.-N. Germain,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+e brossard,Mme E. Brossard,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+j angers,Mme J. Angers,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+g grenier,Mme G. Grenier,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+n sabourin,Madame N. Sabourin,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+n sabourin,Madame N. Sabourin,réel,paroisse du Très-Saint-Nom-de-Jésus (Maisonneuve),quartier,texte,1925-07-08,5,Montréal,Québec,Canada
+m auclair,Maria Auclair,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+g boissonnault,Mlle G. Boissonnault,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+g r des isles,Mlle G. R.-des Isles,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+h lefebvre,Mlle H. Lefebvre (prob. Hélène Lefebvre),réel,Hochelaga,quartier,texte,1925-03,4,Montréal,Québec,Canada
+h lefebvre,Mlle H. Lefebvre (prob. Hélène Lefebvre),réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+h lefebvre,Mlle H. Lefebvre (prob. Hélène Lefebvre),réel,Pointe-Saint-Charles,quartier,texte,1925-11,5,Montréal,Québec,Canada
+israel tarte,Marie-Emma Laurencelle (Mme Israël Tarte),réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+m e begin,Mlle M.-E. Bégin,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+alice raymond,Mlle Alice Raymond,réel,"985, rue Saint-Denis, Montréal",rue/adresse,adresse,1925-01,4,Montréal,Québec,Canada
+alice raymond,Mlle Alice Raymond,réel,Montréal,ville,texte,1925-01,4,Montréal,Québec,Canada
+helene lefebvre,Hélène Lefebvre,réel,"719 ouest, rue Saint-Paul, Montréal",rue/adresse,adresse,1925-01,7,Montréal,Québec,Canada
+helene lefebvre,Hélène Lefebvre,réel,Montréal,ville,texte,1925-01,7,Montréal,Québec,Canada
+helene lefebvre,Hélène Lefebvre,réel,Montréal,ville,organisation,1925-12,3,Montréal,Québec,Canada
+helena swanwick,Helena Swanwick (née Helena Lucy Maria Sickert),réel,Grande-Bretagne,pays,texte,1925-01,8,,,Royaume-Uni
+helena swanwick,Helena Swanwick (née Helena Lucy Maria Sickert),réel,Munich,ville,wikipedia,,,,,Royaume-Uni
+helena swanwick,Helena Swanwick (née Helena Lucy Maria Sickert),réel,Maidenhead,ville,wikipedia,,,,,Royaume-Uni
+elisabeth bonnevie,Kristine Bonnevie (Kristine Elisabet Heuch Bonnevie),réel,Norvège,pays,texte,1925-01,8,Oslo,,Norvège
+elisabeth bonnevie,Kristine Bonnevie (Kristine Elisabet Heuch Bonnevie),réel,Oslo (Christiania),ville,texte,1925-01,8,Oslo,,Norvège
+elisabeth bonnevie,Kristine Bonnevie (Kristine Elisabet Heuch Bonnevie),réel,Trondheim,ville,wikipedia,,,Oslo,,Norvège
+elisabeth bonnevie,Kristine Bonnevie (Kristine Elisabet Heuch Bonnevie),réel,Genève,ville,organisation,1925-01,8,Oslo,,Norvège
+henni forchhammer,Henni Forchhammer (Henriette Sophie Forchhammer),réel,Danemark,pays,texte,1925-01,8,,,Danemark
+henni forchhammer,Henni Forchhammer (Henriette Sophie Forchhammer),réel,Aalborg,ville,wikipedia,,,,,Danemark
+henni forchhammer,Henni Forchhammer (Henriette Sophie Forchhammer),réel,Frederiksberg,ville,wikipedia,,,,,Danemark
+henni forchhammer,Henni Forchhammer (Henriette Sophie Forchhammer),réel,Genève,ville,organisation,1925-01,8,,,Danemark
+helene vacaresco,Hélène Vacaresco (Elena Văcărescu),réel,Roumanie,pays,texte,1925-01,8,Paris,Île-de-France,France
+helene vacaresco,Hélène Vacaresco (Elena Văcărescu),réel,Bucarest,ville,wikipedia,,,Paris,Île-de-France,France
+helene vacaresco,Hélène Vacaresco (Elena Văcărescu),réel,Paris,ville,wikipedia,,,Paris,Île-de-France,France
+helene vacaresco,Hélène Vacaresco (Elena Văcărescu),réel,Genève,ville,organisation,1925-01,8,Paris,Île-de-France,France
+anna bugge wicksell,Anna Bugge-Wicksell,réel,Suède,pays,texte,1925-01,8,,,Suède
+anna bugge wicksell,Anna Bugge-Wicksell,réel,Egersund,ville,wikipedia,,,,,Suède
+s m allan,"Stella May Allan, née Henderson (« Vesta »)",réel,Australie,pays,texte,1925-01,8,,,Australie
+s m allan,"Stella May Allan, née Henderson (« Vesta »)",réel,Genève (Société des Nations),ville,wikipedia,,,,,Australie
+s m allan,"Stella May Allan, née Henderson (« Vesta »)",réel,Nouvelle-Zélande,pays,wikipedia,,,,,Australie
+kathleen derry,Mme Kathleen Derry,réel,"London, Ontario",ville,adresse,1925-01,8,London,Ontario,Canada
+kathleen derry,Mme Kathleen Derry,réel,Canada,pays,texte,1925-01,8,London,Ontario,Canada
+caroline carmichael,Mlle Caroline Carmichael,réel,Canada,pays,texte,1925-01,8,,,Canada
+charles h thorburn,Mme Charles H. Thorburn,réel,Canada,pays,texte,1925-01,8,,,Canada
+marie fargues,Marie Fargues,réel,Paris,ville,wikipedia,,,Paris,Île-de-France,France
+marie fargues,Marie Fargues,réel,Ivry-sur-Seine,ville,wikipedia,,,Paris,Île-de-France,France
+marie fargues,Marie Fargues,réel,France,pays,wikipedia,,,Paris,Île-de-France,France
+marie claire daveluy,Marie-Claire Daveluy,réel,Montréal,ville,wikipedia,,,Montréal,Québec,Canada
+blanche lamontagne beauregard,Blanche Lamontagne-Beauregard,réel,Les Escoumins,village,wikipedia,,,Les Escoumins,Québec,Canada
+blanche lamontagne beauregard,Blanche Lamontagne-Beauregard,réel,Gaspésie,région,wikipedia,,,Les Escoumins,Québec,Canada
+gilbert,Mlle Gilbert,réel,Trois-Rivières,ville,texte,1925-01,14,Trois-Rivières,Québec,Canada
+moreau,Mlle Moreau,réel,Trois-Rivières,ville,texte,1925-01,14,Trois-Rivières,Québec,Canada
+godbout,Mlle Godbout,réel,Trois-Rivières,ville,texte,1925-01,14,Trois-Rivières,Québec,Canada
+genest,Mlle Genest,réel,Trois-Rivières,ville,texte,1925-01,14,Trois-Rivières,Québec,Canada
+marcotte,Mlle Marcotte,réel,Trois-Rivières,ville,texte,1925-01,14,Trois-Rivières,Québec,Canada
+"[une membre du cercle, récitante]|1925-01",[un membre du cercle qui récita « La leçon des érables »],réel anonyme,Trois-Rivières,ville,organisation,1925-04,15,Trois-Rivières,Québec,Canada
+"[une membre du cercle, récitante]|1925-01",[un membre du cercle qui récita « La leçon des érables »],réel anonyme,Trois-Rivières,ville,texte,1925-01,14,Trois-Rivières,Québec,Canada
+augustine marcotte,Augustine Marcotte,réel,Trois-Rivières,ville,adresse,1925-01,14,Trois-Rivières,Québec,Canada
+josephine marchand dandurand,Joséphine Marchand-Dandurand,réel,Montréal,ville,dcb,,,Montréal,Québec,Canada
+josephine marchand dandurand,Joséphine Marchand-Dandurand,réel,Saint-Jean-sur-Richelieu,ville,dcb,,,Montréal,Québec,Canada
+m l limoges,"Mlle M.-D. Limoge (prob. Mlle M.-L. Limoges, abonnée du numéro de janvier)",réel,"2, avenue Aird, Maisonneuve",rue/adresse,adresse,1925-01,16,Montréal,Québec,Canada
+m l limoges,"Mlle M.-D. Limoge (prob. Mlle M.-L. Limoges, abonnée du numéro de janvier)",réel,Maisonneuve,quartier,texte,1925-01,16,Montréal,Québec,Canada
+m l limoges,"Mlle M.-D. Limoge (prob. Mlle M.-L. Limoges, abonnée du numéro de janvier)",réel,"2, rue Aird, Maisonneuve",rue/adresse,adresse,1925-07-08,16,Montréal,Québec,Canada
+m l limoges,"Mlle M.-D. Limoge (prob. Mlle M.-L. Limoges, abonnée du numéro de janvier)",réel,Maisonneuve,quartier,adresse,1925-07-08,16,Montréal,Québec,Canada
+albertine ferland angers,Albertine Ferland-Angers,réel,Montréal,ville,organisation,1925-02,3,Montréal,Québec,Canada
+albertine ferland angers,Albertine Ferland-Angers,réel,Montréal,ville,wikipedia,,,Montréal,Québec,Canada
+"[une jeune fille de 18 ans, illettrée]|1925-02","[une jeune fille de 18 ans, illettrée]",réel anonyme,Patronage de l'Enfant-Jésus,établissement,texte,1925-02,5,Montréal,Québec,Canada
+"[une jeune fille de 18 ans, illettrée]|1925-02","[une jeune fille de 18 ans, illettrée]",réel anonyme,Montréal,ville,organisation,1925-02,5,Montréal,Québec,Canada
+[une enfant abandonnée de ses parents]|1925-02,[une enfant abandonnée de ses parents],réel anonyme,Hôpital Général de Montréal,établissement,texte,1925-02,5,Montréal,Québec,Canada
+[une enfant abandonnée de ses parents]|1925-02,[une enfant abandonnée de ses parents],réel anonyme,Children's Memorial Hospital,établissement,texte,1925-02,5,Montréal,Québec,Canada
+[une enfant abandonnée de ses parents]|1925-02,[une enfant abandonnée de ses parents],réel anonyme,Montréal,ville,organisation,1925-02,5,Montréal,Québec,Canada
+[une visiteuse du comité]|1925-02,[une visiteuse du comité],réel anonyme,Montréal,ville,organisation,1925-02,5,Montréal,Québec,Canada
+germaine de stael,"Germaine de Staël (Anne-Louise-Germaine Necker, baronne de Staël-Holstein)",réel,Paris,ville,wikipedia,,,Paris,Île-de-France,France
+germaine de stael,"Germaine de Staël (Anne-Louise-Germaine Necker, baronne de Staël-Holstein)",réel,France,pays,wikipedia,,,Paris,Île-de-France,France
+julie charles,Julie Charles (née Julie Françoise Bouchaud des Hérettes),réel,Paris,ville,wikipedia,,,Paris,Île-de-France,France
+julie charles,Julie Charles (née Julie Françoise Bouchaud des Hérettes),réel,Aix-les-Bains,ville,wikipedia,,,Paris,Île-de-France,France
+julie charles,Julie Charles (née Julie Françoise Bouchaud des Hérettes),réel,France,pays,wikipedia,,,Paris,Île-de-France,France
+[une vieille parente de Lamartine]|1925-02,[une vieille parente de Lamartine],réel anonyme,Toscane,région,texte,1925-02,10,,Toscane,Italie
+[une vieille parente de Lamartine]|1925-02,[une vieille parente de Lamartine],réel anonyme,Italie,pays,texte,1925-02,10,,Toscane,Italie
+lamartine,Alix de Lamartine (Françoise-Alix des Roys),réel,Paris,ville,texte,1925-02,11,Mâcon,Bourgogne,France
+lamartine,Alix de Lamartine (Françoise-Alix des Roys),réel,Lyon,ville,wikipedia,,,Mâcon,Bourgogne,France
+lamartine,Alix de Lamartine (Françoise-Alix des Roys),réel,Mâcon,ville,wikipedia,,,Mâcon,Bourgogne,France
+lamartine,Alix de Lamartine (Françoise-Alix des Roys),réel,France,pays,wikipedia,,,Mâcon,Bourgogne,France
+mary ann birch,"Elisa de Lamartine (Mary Ann Elisa Birch, dite Marianne)",réel,Paris,ville,wikipedia,,,Paris,Île-de-France,France
+mary ann birch,"Elisa de Lamartine (Mary Ann Elisa Birch, dite Marianne)",réel,Angleterre,pays,wikipedia,,,Paris,Île-de-France,France
+mary ann birch,"Elisa de Lamartine (Mary Ann Elisa Birch, dite Marianne)",réel,France,pays,wikipedia,,,Paris,Île-de-France,France
+graziella,Graziella,fictif,Naples,ville,texte,1925-02,13,Naples,Campanie,Italie
+lucie felix faure goyau,Lucie Félix-Faure Goyau (née Lucie Faure),réel,Amboise,ville,wikipedia,,,Paris,Île-de-France,France
+lucie felix faure goyau,Lucie Félix-Faure Goyau (née Lucie Faure),réel,Paris,ville,wikipedia,,,Paris,Île-de-France,France
+lucie felix faure goyau,Lucie Félix-Faure Goyau (née Lucie Faure),réel,France,pays,wikipedia,,,Paris,Île-de-France,France
+[la présidente du cercle Jeanne-Mance]|1925-02,[la présidente du cercle Jeanne-Mance],réel anonyme,Montréal,ville,organisation,1925-02,14,Montréal,Québec,Canada
+"[une membre du cercle, auteure d'une étude]|1925-02","[une membre du cercle, auteure d'une étude]",réel anonyme,Montréal,ville,organisation,1925-02,14,Montréal,Québec,Canada
+jeanne mance,Jeanne Mance,réel,Hôtel-Dieu de Montréal,établissement,texte,1925-02,15,Montréal,Québec,Canada
+jeanne mance,Jeanne Mance,réel,Montréal,ville,texte,1925-02,15,Montréal,Québec,Canada
+jeanne mance,Jeanne Mance,réel,Langres,ville,dcb,,,Montréal,Québec,Canada
+f phaneuf,Mlle F. Phaneuf,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+bouthillier,"Mme Bouthillier (prob. Mme R.-A. Bouthillier, p. 5)",réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+jeannette maynard,Mlle Jeannette Maynard,réel,Hochelaga,quartier,texte,1925-03,4,Montréal,Québec,Canada
+jeannette maynard,Mlle Jeannette Maynard,réel,Hochelaga,quartier,adresse,1925-03,4,Montréal,Québec,Canada
+jeannette maynard,Mlle Jeannette Maynard,réel,Montréal,ville,organisation,1925-03,4,Montréal,Québec,Canada
+rose houde,Mlle Rose Houde,réel,Hochelaga,quartier,texte,1925-03,4,Montréal,Québec,Canada
+rose houde,Mlle Rose Houde,réel,Montréal,ville,organisation,1925-03,4,Montréal,Québec,Canada
+alice belanger,Mlle Alice Bélanger,réel,Hochelaga,quartier,texte,1925-03,4,Montréal,Québec,Canada
+alice belanger,Mlle Alice Bélanger,réel,Hochelaga,quartier,adresse,1925-03,4,Montréal,Québec,Canada
+alice belanger,Mlle Alice Bélanger,réel,Montréal,ville,organisation,1925-03,4,Montréal,Québec,Canada
+yvonne belanger,Mlle Yvonne Bélanger,réel,Hochelaga,quartier,texte,1925-03,4,Montréal,Québec,Canada
+yvonne belanger,Mlle Yvonne Bélanger,réel,Montréal,ville,organisation,1925-03,4,Montréal,Québec,Canada
+mathilda hamel,Mlle Mathilda Hamel,réel,Hochelaga,quartier,texte,1925-03,4,Montréal,Québec,Canada
+mathilda hamel,Mlle Mathilda Hamel,réel,Montréal,ville,organisation,1925-03,4,Montréal,Québec,Canada
+juliette bourgeault,Mlle Juliette Bourgeault,réel,Hochelaga,quartier,texte,1925-03,4,Montréal,Québec,Canada
+juliette bourgeault,Mlle Juliette Bourgeault,réel,Montréal,ville,organisation,1925-03,4,Montréal,Québec,Canada
+marie anna maynard,Mlle Marie-Anna Maynard,réel,Hochelaga,quartier,texte,1925-03,4,Montréal,Québec,Canada
+marie anna maynard,Mlle Marie-Anna Maynard,réel,Montréal,ville,organisation,1925-03,4,Montréal,Québec,Canada
+derepentigny,Mlle DeRepentigny,réel,Hochelaga,quartier,texte,1925-03,4,Montréal,Québec,Canada
+derepentigny,Mlle DeRepentigny,réel,Montréal,ville,organisation,1925-03,4,Montréal,Québec,Canada
+dulude,Mlle Dulude,réel,Hochelaga,quartier,texte,1925-03,4,Montréal,Québec,Canada
+dulude,Mlle Dulude,réel,Montréal,ville,organisation,1925-03,4,Montréal,Québec,Canada
+l demuy,Mme Louis de Muy,réel,Hochelaga,quartier,texte,1925-03,5,Montréal,Québec,Canada
+l demuy,Mme Louis de Muy,réel,paroisse du Très-Saint-Nom-de-Jésus (Maisonneuve),quartier,texte,1925-07-08,5,Montréal,Québec,Canada
+j o denis,Mme J.-O. Denis,réel,Hochelaga,quartier,texte,1925-03,5,Montréal,Québec,Canada
+j o denis,Mme J.-O. Denis,réel,Montréal,ville,organisation,1925-03,5,Montréal,Québec,Canada
+edmond benoit,Mme Edmond Benoît,réel,Hochelaga,quartier,texte,1925-03,5,Montréal,Québec,Canada
+edmond benoit,Mme Edmond Benoît,réel,Montréal,ville,organisation,1925-03,5,Montréal,Québec,Canada
+wilfrid chagnon,Mme Wilfrid Chagnon,réel,"Maison de la Fédération nationale Saint-Jean-Baptiste, 443 rue Sherbrooke Est",établissement,organisation,1925-11,5,Montréal,Québec,Canada
+wilfrid chagnon,Mme Wilfrid Chagnon,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+wilfrid chagnon,Mme Wilfrid Chagnon,réel,Hochelaga,quartier,texte,1925-03,5,Montréal,Québec,Canada
+c brousseau,Mme C. Brousseau,réel,Hochelaga,quartier,texte,1925-03,5,Montréal,Québec,Canada
+c brousseau,Mme C. Brousseau,réel,Montréal,ville,organisation,1925-03,5,Montréal,Québec,Canada
+painchaud,Mlle Painchaud,réel,Hochelaga,quartier,texte,1925-03,5,Montréal,Québec,Canada
+painchaud,Mlle Painchaud,réel,Montréal,ville,organisation,1925-03,5,Montréal,Québec,Canada
+evangeline,Évangéline (héroïne de Longfellow),fictif,Grand-Pré,village,récit,1925-03,12,Grand-Pré,Nouvelle-Écosse,Canada
+marguerite taillefer,Marguerite Taillefer,réel,Acadie,région,texte,1925-03,13,,,
+marguerite taillefer,Marguerite Taillefer,réel,Europe,pays,texte,1925-11,15,,,
+[une vieille paysanne nonagénaire de Pubnico]|1925-03,[une vieille paysanne nonagénaire de Pubnico],réel anonyme,Pubnico,village,texte,1925-03,13,Pubnico,Nouvelle-Écosse,Canada
+[une vieille paysanne nonagénaire de Pubnico]|1925-03,[une vieille paysanne nonagénaire de Pubnico],réel anonyme,Acadie,région,texte,1925-03,13,Pubnico,Nouvelle-Écosse,Canada
+ernestine pinault,Mademoiselle Ernestine Pinault,réel,Montréal,ville,organisation,1925-03,15,Montréal,Québec,Canada
+marie j gerin lajoie,"Marie J. Gérin-Lajoie (1890-1971), fille",réel,Montréal,ville,organisation,1925-03,15,Montréal,Québec,Canada
+yvonne m deschenes,Yvonne-M. Deschênes,réel,Couvent de Marie-Réparatrice,établissement,texte,1925-03,15,Montréal,Québec,Canada
+yvonne m deschenes,Yvonne-M. Deschênes,réel,Montréal,ville,organisation,1925-03,15,Montréal,Québec,Canada
+idola saint jean,Idola Saint-Jean (baptisée Marie-Yvonne-Rose-Idola),réel,Montréal,ville,organisation,1925-04,4,Montréal,Québec,Canada
+idola saint jean,Idola Saint-Jean (baptisée Marie-Yvonne-Rose-Idola),réel,Montréal,ville,wikipedia,,,Montréal,Québec,Canada
+louise dessort,Louise Dessort,réel,Québec,province/état,organisation,1925-04,10,,Québec,Canada
+madeleine sophie barat,Madeleine-Sophie Barat,réel,Joigny,ville,wikipedia,,,Paris,Île-de-France,France
+madeleine sophie barat,Madeleine-Sophie Barat,réel,Paris,ville,wikipedia,,,Paris,Île-de-France,France
+marie madeleine postel,Marie-Madeleine Postel (née Julie Françoise-Catherine Postel),réel,Barfleur (La Bretonne),village,wikipedia,,,Saint-Sauveur-le-Vicomte,Normandie (Manche),France
+marie madeleine postel,Marie-Madeleine Postel (née Julie Françoise-Catherine Postel),réel,Saint-Sauveur-le-Vicomte,village,wikipedia,,,Saint-Sauveur-le-Vicomte,Normandie (Manche),France
+marie madeleine postel,Marie-Madeleine Postel (née Julie Françoise-Catherine Postel),réel,Normandie,région,wikipedia,,,Saint-Sauveur-le-Vicomte,Normandie (Manche),France
+marie madeleine postel,Marie-Madeleine Postel (née Julie Françoise-Catherine Postel),réel,France,pays,wikipedia,,,Saint-Sauveur-le-Vicomte,Normandie (Manche),France
+louise de beaugrand,Louise de Beaugrand,réel,Montréal,ville,organisation,1925-04,12,Montréal,Québec,Canada
+fanny|la campagne canadienne (dugré),Fanny,fictif,Pointe-du-Lac,village,récit,1925-04,13,Trois-Rivières,Québec,Canada
+marie|la campagne canadienne (dugré),Marie,fictif,Pointe-du-Lac,village,texte,1925-04,12,Trois-Rivières,Québec,Canada
+louise|la campagne canadienne (dugré),Louise,fictif,Pointe-du-Lac,village,récit,1925-04,13,Trois-Rivières,Québec,Canada
+poitevin|la campagne canadienne (dugré),Madame Poitevin,fictif,Pointe-du-Lac,village,récit,1925-04,13,Trois-Rivières,Québec,Canada
+bourgeois|la campagne canadienne (dugré),Madame Bourgeois,fictif,Pointe-du-Lac,village,récit,1925-04,13,Trois-Rivières,Québec,Canada
+de bellefeuille|la campagne canadienne (dugré),Madame de Bellefeuille,fictif,Pointe-du-Lac,village,récit,1925-04,13,Trois-Rivières,Québec,Canada
+octavie lachapelle|la campagne canadienne (dugré),Octavie Lachapelle,fictif,Pointe-du-Lac,village,récit,1925-04,13,Trois-Rivières,Québec,Canada
+eugenie|la campagne canadienne (dugré),Eugénie,fictif,Mackenzie,région,texte,1925-04,14,,Territoires du Nord-Ouest,Canada
+eugenie|la campagne canadienne (dugré),Eugénie,fictif,Pointe-du-Lac,village,récit,1925-04,14,,Territoires du Nord-Ouest,Canada
+[la secrétaire du cercle Marie de l'Incarnation]|1925-04,[la secrétaire du cercle Marie de l'Incarnation],réel anonyme,Trois-Rivières,ville,texte,1925-04,15,Trois-Rivières,Québec,Canada
+bousquet,"Mlle Bousquet (prob. Mlle M.-L. Bousquet, p. 4)",réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+laporte,Marie-Anne Laporte,réel,Montréal,ville,organisation,1925-05,2,Montréal,Québec,Canada
+laporte,Marie-Anne Laporte,réel,Hochelaga,quartier,dcb,,,Montréal,Québec,Canada
+laporte,Marie-Anne Laporte,réel,Saint-Liguori,village,dcb,,,Montréal,Québec,Canada
+laporte,Marie-Anne Laporte,réel,L'Assomption,ville,dcb,,,Montréal,Québec,Canada
+auclair,Blanche Auclair,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+auclair,Blanche Auclair,réel,"662, rue Saint-Hubert, Montréal",rue/adresse,adresse,1925-12,11,Montréal,Québec,Canada
+auclair,Blanche Auclair,réel,Montréal,ville,texte,1925-12,11,Montréal,Québec,Canada
+de la chassaigne,Mme de la Chassaigne,réel,"Châtillon (Châtillon-les-Dombes, auj. Châtillon-sur-Chalaronne)",village,texte,1925-05,3,Châtillon-sur-Chalaronne,Ain,France
+de brie,Mme de Brie,réel,"Châtillon (Châtillon-les-Dombes, auj. Châtillon-sur-Chalaronne)",village,texte,1925-05,3,Châtillon-sur-Chalaronne,Ain,France
+[une dame en vue du monde officiel de New York]|1925-05,[une dame en vue du monde officiel de New York],réel anonyme,New York,ville,texte,1925-05,3,New York,New York,États-Unis
+flore doucette,Mlle Flore Doucette,réel,Lowell,ville,texte,1925-05,4,Lowell,Massachusetts,États-Unis
+ouellette,Madame Ouellette,réel,Québec,province/état,organisation,1925-05,4,,Québec,Canada
+valin,Mme Valin,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+m larocque,Mlle M. Larocque,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+g gravel,Mlle G. Gravel,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+g karsch,Mlle G. Karsch,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+e faille,Mlle E. Faille,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+dufort,Mme Dufort,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+chaput,Mme Chaput,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+g ethier,Mlle G. Ethier,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+roy,Mlle Roy,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+h gravel,Mlle H. Gravel,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+t lesage,Mlle T. Lesage,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+m louise bousquet,Marie-Louise Bousquet,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+m louise bousquet,Marie-Louise Bousquet,réel,"12 est, boulevard Saint-Joseph, Montréal",rue/adresse,adresse,1925-05,5,Montréal,Québec,Canada
+willelmine caron,Mlle Willelmine Caron,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+j paquette,Mme J. Paquette,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+c lafontaine,Mlle C. Lafontaine,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+r a bouthillier,Mme R.-A. Bouthillier,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+c ed lessard,Mme C.-Ed. Lessard,réel,"1653, rue Hutchison, Montréal",rue/adresse,adresse,1925-05,5,Montréal,Québec,Canada
+c ed lessard,Mme C.-Ed. Lessard,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+r daoust,Mlle R. Daoust,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+dozois,Mme Dozois,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+poirier,Mme Poirier,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+genier,Mme Génier,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+foisy,Mme Foisy,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+riviere,Mme La Rivière,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+corbeil,Mme Corbeil,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+m louise cote,Mlle M.-Louise Côté,réel,Montréal,ville,organisation,1925-05,5,Montréal,Québec,Canada
+odette pannetier,Odette Pannetier,réel,Paris,ville,wikipedia,,,Paris,Île-de-France,France
+[la directrice du lycée Victor-Duruy]|1925-05,[la directrice du lycée Victor-Duruy],réel anonyme,Lycée Victor-Duruy,établissement,texte,1925-05,6,Paris,Île-de-France,France
+[la directrice du lycée Victor-Duruy]|1925-05,[la directrice du lycée Victor-Duruy],réel anonyme,Paris,ville,texte,1925-05,6,Paris,Île-de-France,France
+"[une femme généreuse, fondatrice de la Société le Foyer]|1925-05","[une femme généreuse, fondatrice de la Société le Foyer]",réel anonyme,Paris,ville,texte,1925-05,7,Paris,Île-de-France,France
+madeleine de la peltrie,Marie-Madeleine de Chauvigny de La Peltrie,réel,Québec,ville,texte,1925-05,10,Québec,Québec,Canada
+madeleine de la peltrie,Marie-Madeleine de Chauvigny de La Peltrie,réel,Montréal,ville,texte,1925-05,10,Québec,Québec,Canada
+madeleine de la peltrie,Marie-Madeleine de Chauvigny de La Peltrie,réel,Alençon,ville,dcb,,,Québec,Québec,Canada
+angelique faure de bullion,Angélique Faure de Bullion,réel,Paris,ville,adresse,1925-05,10,Paris,Île-de-France,France
+angelique faure de bullion,Angélique Faure de Bullion,réel,Montréal,ville,texte,1925-05,10,Paris,Île-de-France,France
+angelique faure de bullion,Angélique Faure de Bullion,réel,Hôtel-Dieu de Montréal,établissement,wikipedia,,,Paris,Île-de-France,France
+marguerite bourgeoys,Marguerite Bourgeoys,réel,Ville-Marie,ville,texte,1925-06,12,Montréal,Québec,Canada
+marguerite bourgeoys,Marguerite Bourgeoys,réel,Troyes,ville,dcb,,,Montréal,Québec,Canada
+marguerite bourgeoys,Marguerite Bourgeoys,réel,Montréal,ville,dcb,,,Montréal,Québec,Canada
+perpetue,Perpétue de Carthage (sainte Perpétue),réel,Carthage,ville,texte,1925-05,12,Carthage,Afrique proconsulaire,Tunisie
+perpetue,Perpétue de Carthage (sainte Perpétue),réel,Afrique (romaine),région,texte,1925-05,12,Carthage,Afrique proconsulaire,Tunisie
+felicite,Félicité de Carthage (sainte Félicité),réel,Carthage,ville,texte,1925-05,12,Carthage,Afrique proconsulaire,Tunisie
+felicite,Félicité de Carthage (sainte Félicité),réel,Afrique (romaine),région,texte,1925-05,12,Carthage,Afrique proconsulaire,Tunisie
+venerable mere marie de l'incarnation,"Marie Guyart, dite Marie de l'Incarnation",réel,Monastère des Ursulines de Québec,établissement,dcb,,,Québec,Québec,Canada
+venerable mere marie de l'incarnation,"Marie Guyart, dite Marie de l'Incarnation",réel,Québec,ville,dcb,,,Québec,Québec,Canada
+venerable mere marie de l'incarnation,"Marie Guyart, dite Marie de l'Incarnation",réel,Tours,ville,dcb,,,Québec,Québec,Canada
+madeleine danielou,Madeleine Daniélou (née Clamorgan),réel,Université libre de Neuilly,établissement,texte,1925-05,15,Neuilly-sur-Seine,Île-de-France,France
+madeleine danielou,Madeleine Daniélou (née Clamorgan),réel,Neuilly-sur-Seine,ville,wikipedia,,,Neuilly-sur-Seine,Île-de-France,France
+madeleine danielou,Madeleine Daniélou (née Clamorgan),réel,Mayenne,ville,wikipedia,,,Neuilly-sur-Seine,Île-de-France,France
+pimor,Jenny Pimor,réel,Collège d'Hulst,établissement,texte,1925-05,15,Paris,Île-de-France,France
+pimor,Jenny Pimor,réel,Paris,ville,texte,1925-05,15,Paris,Île-de-France,France
+colette yver,"Antoinette de Bergevin, dite Colette Yver",réel,Segré,ville,wikipedia,,,Rouen,Normandie,France
+colette yver,"Antoinette de Bergevin, dite Colette Yver",réel,Rouen,ville,wikipedia,,,Rouen,Normandie,France
+justine lacoste beaubien,Justine Lacoste-Beaubien,réel,Hôpital Sainte-Justine,établissement,texte,1925-07-08,5,Montréal,Québec,Canada
+justine lacoste beaubien,Justine Lacoste-Beaubien,réel,Ottawa,ville,texte,1925-10,4,Montréal,Québec,Canada
+justine lacoste beaubien,Justine Lacoste-Beaubien,réel,Montréal,ville,wikipedia,,,Montréal,Québec,Canada
+justine lacoste beaubien,Justine Lacoste-Beaubien,réel,Montréal,ville,organisation,1925-06,4,Montréal,Québec,Canada
+j decarie,Madame J. Décarie,réel,Montréal,ville,organisation,1925-06,4,Montréal,Québec,Canada
+r taschereau,Mme Robert Taschereau,réel,Montréal,ville,organisation,1925-06,4,Montréal,Québec,Canada
+z hebert,Madame Z. Hébert,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+art terroux,Madame Art. Terroux,réel,Montréal,ville,organisation,1925-06,4,Montréal,Québec,Canada
+a camerlain,Mme Alfred Camerlain,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+a camerlain,Mme Alfred Camerlain,réel,Saint-Lambert,ville,texte,1925-07-08,5,Montréal,Québec,Canada
+jos guilbault,Madame Jos. Guilbault,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+hilaire achim,Madame Hilaire Achim,réel,Montréal,ville,organisation,1925-06,4,Montréal,Québec,Canada
+emilien daoust,Mme Emilien Daoust,réel,Montréal,ville,organisation,1925-06,4,Montréal,Québec,Canada
+f b mathys,Madame F.-B. Mathys,réel,Montréal,ville,organisation,1925-06,4,Montréal,Québec,Canada
+f x choquette,Mme F.-X. Choquette,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+barthez,Mme Barthez,réel,France,pays,texte,1925-06,4,,,France
+barthez,Mme Barthez,réel,Montréal,ville,organisation,1925-06,4,,,France
+vaillancourt,Mlle Vaillancourt,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+une amie du bien etre de l'enfance,Une amie du Bien-Être de l'Enfance (narratrice),pseudonyme,Crèche d'Youville (Sœurs Grises),établissement,texte,1925-06,6,Montréal,Québec,Canada
+une amie du bien etre de l'enfance,Une amie du Bien-Être de l'Enfance (narratrice),pseudonyme,Montréal,ville,organisation,1925-06,6,Montréal,Québec,Canada
+[la Sœur Supérieure de la Crèche d'Youville]|1925-06,[la Sœur Supérieure de la Crèche d'Youville],réel anonyme,Crèche d'Youville (Sœurs Grises),établissement,texte,1925-06,6,Montréal,Québec,Canada
+[la Sœur Supérieure de la Crèche d'Youville]|1925-06,[la Sœur Supérieure de la Crèche d'Youville],réel anonyme,Montréal,ville,organisation,1925-06,6,Montréal,Québec,Canada
+yolande lafleur,Yolande Lafleur,réel,Patronage Saint-Stanislas,établissement,texte,1925-06,7,Montréal,Québec,Canada
+yolande lafleur,Yolande Lafleur,réel,Paroisse Saint-Stanislas-de-Kostka (Plateau-Mont-Royal),quartier,organisation,1925-06,7,Montréal,Québec,Canada
+yolande lafleur,Yolande Lafleur,réel,Montréal,ville,organisation,1925-06,7,Montréal,Québec,Canada
+louise de sainte marie,"Louise de Chomedey, mère Louise de Sainte-Marie",réel,"Couvent de la Congrégation de Notre-Dame, Troyes",établissement,texte,1925-06,11,Troyes,Champagne,France
+louise de sainte marie,"Louise de Chomedey, mère Louise de Sainte-Marie",réel,Troyes,ville,adresse,1925-06,11,Troyes,Champagne,France
+louise de sainte marie,"Louise de Chomedey, mère Louise de Sainte-Marie",réel,Champagne,région,texte,1925-06,11,Troyes,Champagne,France
+louise de sainte marie,"Louise de Chomedey, mère Louise de Sainte-Marie",réel,France,pays,texte,1925-06,11,Troyes,Champagne,France
+jeanne d'arc,Jeanne d'Arc,réel,Domrémy,village,wikipedia,,,Domrémy-la-Pucelle,Vosges,France
+jeanne d'arc,Jeanne d'Arc,réel,Rouen,ville,wikipedia,,,Domrémy-la-Pucelle,Vosges,France
+jeanne d'arc,Jeanne d'Arc,réel,Lorraine,région,texte,1925-07-08,7,Domrémy-la-Pucelle,Vosges,France
+jeanne loysel,Jeanne Loysel,réel,Ville-Marie,ville,récit,1925-06,12,Montréal,Québec,Canada
+irene lesage,Mlle Irène Lesage,réel,Mont-Royal,quartier,texte,1925-06,13,Montréal,Québec,Canada
+irene lesage,Mlle Irène Lesage,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+laurence gaumond|l'étoile du berger,Laurence (Laurence Gaumond),fictif,Chine,pays,texte,1925-07-08,10,,,
+marie rose turcot,Marie-Rose Turcot (pseudonyme Constance Bayard),réel,Ottawa,ville,adresse,1925-07-08,11,Ottawa,Ontario,Canada
+marie rose turcot,Marie-Rose Turcot (pseudonyme Constance Bayard),réel,Laurierville,village,wikipedia,,,Ottawa,Ontario,Canada
+marie rose turcot,Marie-Rose Turcot (pseudonyme Constance Bayard),réel,Orléans (Ottawa),quartier,wikipedia,,,Ottawa,Ontario,Canada
+marie rose turcot,Marie-Rose Turcot (pseudonyme Constance Bayard),réel,Ontario,province/état,wikipedia,,,Ottawa,Ontario,Canada
+j g riel,Mme J.-G. Riel,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+doris brophy,Mlle Doris Brophy,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+anysie duplessis,Mlle Anysie Duplessis,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+t lariviere,Mme T. Larivière,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+a gibeault,Mme A. Gibeault,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+m necker,Mme M. Necker,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+l e warren,Mme L.-E. Warren,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+m thibault,Mme M. Thibault,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+irene joly,Mlle Irène Joly,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+c caron,Mlle C. Caron,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+j robert,Mlle J. Robert,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+a lavoie,Mlle A. Lavoie,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+g dagenais,Mlle G. Dagenais,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+a villemur,Mlle A. Villemur,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+e o hebert,Madame E.-O. Hébert,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+g vaillancourt,Mlle G. Vaillancourt,réel,Montréal,ville,organisation,1925-07-08,4,Montréal,Québec,Canada
+j a molleur,Mme J.-A. Molleur,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+j a molleur,Mme J.-A. Molleur,réel,paroisse Saint-Stanislas (Montréal),quartier,texte,1925-07-08,5,Montréal,Québec,Canada
+j l larocque,Mme J.-L. Larocque,réel,Paroisse Sainte-Hélène,quartier,texte,1925-07-08,5,Montréal,Québec,Canada
+j l larocque,Mme J.-L. Larocque,réel,Montréal,ville,organisation,1925-07-08,5,Montréal,Québec,Canada
+alberta lafreniere,Mlle A. Lafrenière (Alberta Lafrenière),réel,Montréal,ville,organisation,1925-07-08,5,Montréal,Québec,Canada
+o dorais,Mme O. Dorais,réel,Montréal,ville,organisation,1925-07-08,5,Montréal,Québec,Canada
+j a jarret,Mme J.-A. Jarret,réel,Montréal,ville,organisation,1925-07-08,5,Montréal,Québec,Canada
+t jodoin,Mme T. Jodoin,réel,Montréal,ville,organisation,1925-07-08,5,Montréal,Québec,Canada
+h bertrand,Mme H. Bertrand,réel,Montréal,ville,organisation,1925-07-08,5,Montréal,Québec,Canada
+a martineau,Mme A. Martineau,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+a r darche,Mme A.-R. Darche,réel,Montréal,ville,organisation,1925-07-08,5,Montréal,Québec,Canada
+h v paquette,Mme H.-V. Paquette,réel,Montréal,ville,organisation,1925-07-08,5,Montréal,Québec,Canada
+bernadette soubirous,Bernadette Soubirous,réel,Lourdes,ville,texte,1925-07-08,6,Lourdes,Hautes-Pyrénées,France
+bernadette soubirous,Bernadette Soubirous,réel,Rome,ville,texte,1925-11,15,Lourdes,Hautes-Pyrénées,France
+bernadette soubirous,Bernadette Soubirous,réel,Nevers,ville,wikipedia,,,Lourdes,Hautes-Pyrénées,France
+vierge marie|appel à l'apostolat,"Marie, mère de Jésus (Notre-Dame de Lourdes)",légendaire/religieux,Lourdes,ville,texte,1925-07-08,6,Lourdes,Hautes-Pyrénées,France
+vierge marie|appel à l'apostolat,"Marie, mère de Jésus (Notre-Dame de Lourdes)",légendaire/religieux,Hautes-Pyrénées,région,texte,1925-07-08,6,Lourdes,Hautes-Pyrénées,France
+vierge marie|appel à l'apostolat,"Marie, mère de Jésus (Notre-Dame de Lourdes)",légendaire/religieux,France,pays,texte,1925-07-08,6,Lourdes,Hautes-Pyrénées,France
+vierge marie|appel à l'apostolat,"Marie, mère de Jésus (Notre-Dame de Lourdes)",légendaire/religieux,Bethléem,ville,texte,1925-12,12,Lourdes,Hautes-Pyrénées,France
+vierge marie|appel à l'apostolat,"Marie, mère de Jésus (Notre-Dame de Lourdes)",légendaire/religieux,Égypte,pays,texte,1925-12,12,Lourdes,Hautes-Pyrénées,France
+n a timmins,Marie-Joseph-Lilia Paré (Mme Noah Anthony Timmins),réel,Montréal,ville,organisation,1925-07-08,7,Montréal,Québec,Canada
+n a timmins,Marie-Joseph-Lilia Paré (Mme Noah Anthony Timmins),réel,Lachine,ville,dcb,,,Montréal,Québec,Canada
+alfred chretien,Mme Alfred Chrétien,réel,Montréal,ville,organisation,1925-07-08,7,Montréal,Québec,Canada
+l e mathieu,Mme L.-E. Mathieu,réel,Montréal,ville,organisation,1925-07-08,7,Montréal,Québec,Canada
+a chennevert,Mme A. Chennevert,réel,Montréal,ville,organisation,1925-07-08,7,Montréal,Québec,Canada
+m tetreau,Mme M. Tétreau,réel,Montréal,ville,organisation,1925-07-08,7,Montréal,Québec,Canada
+zenaide fleuriot,Zénaïde Fleuriot,réel,École professionnelle de la rue du Cherche-Midi,établissement,texte,1925-07-08,8,Paris,Île-de-France,France
+zenaide fleuriot,Zénaïde Fleuriot,réel,Paris,ville,texte,1925-07-08,8,Paris,Île-de-France,France
+zenaide fleuriot,Zénaïde Fleuriot,réel,Saint-Brieuc,ville,wikipedia,,,Paris,Île-de-France,France
+juliette colbert de barolo,"Juliette Colbert, marquise de Barolo",réel,Italie,pays,texte,1925-07-08,8,Turin,Piémont,Italie
+juliette colbert de barolo,"Juliette Colbert, marquise de Barolo",réel,Turin,ville,wikipedia,,,Turin,Piémont,Italie
+juliette colbert de barolo,"Juliette Colbert, marquise de Barolo",réel,Maulévrier,village,wikipedia,,,Turin,Piémont,Italie
+ur helene de jaurias,Hélène Aubin de Jaurias,réel,"Pé-Tang (cathédrale du Nord), Pékin",établissement,texte,1925-07-08,8,Pékin,Zhili,Chine
+ur helene de jaurias,Hélène Aubin de Jaurias,réel,Pékin,ville,texte,1925-07-08,8,Pékin,Zhili,Chine
+ur helene de jaurias,Hélène Aubin de Jaurias,réel,Chine,pays,texte,1925-07-08,8,Pékin,Zhili,Chine
+louise desiree houdree,Mlle Louise-Désirée Houdrée,réel,Orléans,ville,texte,1925-07-08,8,Orléans,Loiret,France
+louise desiree houdree,Mlle Louise-Désirée Houdrée,réel,France,pays,texte,1925-07-08,8,Orléans,Loiret,France
+rosalie rendu,Jeanne-Marie Rendu (sœur Rosalie),réel,Paris,ville,texte,1925-07-08,8,Paris,Île-de-France,France
+rosalie rendu,Jeanne-Marie Rendu (sœur Rosalie),réel,Confort (Ain),village,wikipedia,,,Paris,Île-de-France,France
+[la mère d'Albert Lozeau]|1925-07-08,Adèle Gauthier (Mme Joseph Lozeau),réel,Village de Saint-Jean-Baptiste (au nord du square Saint-Louis),quartier,dcb,,,Montréal,Québec,Canada
+[la mère d'Albert Lozeau]|1925-07-08,Adèle Gauthier (Mme Joseph Lozeau),réel,Montréal,ville,dcb,,,Montréal,Québec,Canada
+elisabeth dugal,Marguerite-Élisabeth Dugal,réel,L'Assomption,ville,dcb,,,L'Assomption,Québec,Canada
+madeleine de vercheres,Madeleine de Verchères,réel,Nouvelle-France,pays,texte,1925-07-08,14,Verchères,Québec,Canada
+madeleine de vercheres,Madeleine de Verchères,réel,Verchères,village,dcb,,,Verchères,Québec,Canada
+madeleine de vercheres,Madeleine de Verchères,réel,Sainte-Anne-de-la-Pérade,village,dcb,,,Verchères,Québec,Canada
+e painchaud,Mlle E. Painchaud,réel,Hochelaga,quartier,texte,1925-09,5,Montréal,Québec,Canada
+e painchaud,Mlle E. Painchaud,réel,Saint-Henri,quartier,texte,1925-09,5,Montréal,Québec,Canada
+e painchaud,Mlle E. Painchaud,réel,Saint-Lambert,ville,texte,1925-09,5,Montréal,Québec,Canada
+e painchaud,Mlle E. Painchaud,réel,Montréal,ville,organisation,1925-09,5,Montréal,Québec,Canada
+sicotte,Mlle Sicotte,réel,École Garneau (paroisse Saint-Pierre),établissement,texte,1925-09,5,Montréal,Québec,Canada
+sicotte,Mlle Sicotte,réel,Montréal,ville,organisation,1925-09,5,Montréal,Québec,Canada
+b painchaud,Mlle B. Painchaud,réel,Saint-Stanislas (paroisse),quartier,texte,1925-09,5,Montréal,Québec,Canada
+b painchaud,Mlle B. Painchaud,réel,Sainte-Hélène (paroisse),quartier,texte,1925-09,5,Montréal,Québec,Canada
+b painchaud,Mlle B. Painchaud,réel,Montréal,ville,organisation,1925-09,5,Montréal,Québec,Canada
+despatie,Mme Despatie,réel,Maisonneuve,quartier,texte,1925-09,5,Montréal,Québec,Canada
+despatie,Mme Despatie,réel,Paroisse Saint-Jean-Baptiste-de-la-Salle,quartier,texte,1925-09,5,Montréal,Québec,Canada
+despatie,Mme Despatie,réel,Montréal,ville,organisation,1925-09,5,Montréal,Québec,Canada
+a wells,Mlle A. Wells,réel,Saint-Jean-Baptiste-de-La-Salle (paroisse),quartier,texte,1925-09,5,Montréal,Québec,Canada
+a wells,Mlle A. Wells,réel,Montréal,ville,organisation,1925-09,5,Montréal,Québec,Canada
+[la Sœur Supérieure de l'Institut N.-D. du Bon-Conseil]|1925-09,"Marie Gérin-Lajoie (fille), fondatrice de l'Institut Notre-Dame du Bon-Conseil",réel,Institut Notre-Dame du Bon-Conseil,établissement,texte,1925-09,6,Montréal,Québec,Canada
+[la Sœur Supérieure de l'Institut N.-D. du Bon-Conseil]|1925-09,"Marie Gérin-Lajoie (fille), fondatrice de l'Institut Notre-Dame du Bon-Conseil",réel,Montréal,ville,texte,1925-09,6,Montréal,Québec,Canada
+jeanne le ber,Jeanne Le Ber,réel,Ville-Marie,ville,texte,1925-09,11,Montréal,Québec,Canada
+marie gasquet,Marie Gasquet (née Marie Girard),réel,Saint-Rémy-de-Provence,ville,wikipedia,,,Saint-Rémy-de-Provence,Provence,France
+marie gasquet,Marie Gasquet (née Marie Girard),réel,Provence,région,wikipedia,,,Saint-Rémy-de-Provence,Provence,France
+marie gasquet,Marie Gasquet (née Marie Girard),réel,France,pays,wikipedia,,,Saint-Rémy-de-Provence,Provence,France
+mary floran,"Mary Floran (Marie Louise Mélite Augustine Guichard, épouse Leclercq)",réel,Abbeville,ville,wikipedia,,,Abbeville,Hauts-de-France (Somme),France
+mary floran,"Mary Floran (Marie Louise Mélite Augustine Guichard, épouse Leclercq)",réel,Wavans-sur-l'Authie,village,wikipedia,,,Abbeville,Hauts-de-France (Somme),France
+mary floran,"Mary Floran (Marie Louise Mélite Augustine Guichard, épouse Leclercq)",réel,France,pays,wikipedia,,,Abbeville,Hauts-de-France (Somme),France
+eveline lemaire,Éveline Le Maire,réel,Paris,ville,wikipedia,,,Paris,Île-de-France,France
+anne de guigne,Anne de Guigné,réel,château de la Cour (Annecy-le-Vieux),village,wikipedia,,,Cannes,Alpes-Maritimes,France
+anne de guigne,Anne de Guigné,réel,Cannes,ville,wikipedia,,,Cannes,Alpes-Maritimes,France
+une telle|bals et jeunes filles,Mlle Une Telle,type illustratif,Montréal,ville,récit,1925-09,16,Montréal,Québec,Canada
+[une voyageuse]|vision du départ,[une voyageuse],incertain,Montréal,ville,récit,1925-09,16,Montréal,Québec,Canada
+[une voyageuse]|vision du départ,[une voyageuse],incertain,Ouest canadien (prairies),région,récit,1925-09,16,Montréal,Québec,Canada
+p e marchand,Mme P.-E. Marchand,réel,Ottawa,ville,texte,1925-10,4,Ottawa,Ontario,Canada
+henry hamilton,Caroline Leclerc-Hamilton,réel,Montréal,ville,organisation,1925-11,4,Montréal,Québec,Canada
+henry hamilton,Caroline Leclerc-Hamilton,réel,Ottawa,ville,texte,1925-11,4,Montréal,Québec,Canada
+mercier,Mme Mercier,réel,Institut des Sourdes-Muettes,établissement,texte,1925-10,4,Montréal,Québec,Canada
+mercier,Mme Mercier,réel,Montréal,ville,organisation,1925-10,4,Montréal,Québec,Canada
+arthur jarret,Madame Arthur Jarret,réel,Montréal,ville,organisation,1925-10,4,Montréal,Québec,Canada
+e j leblanc,Mme E.-J. Leblanc,réel,Montréal,ville,organisation,1925-10,4,Montréal,Québec,Canada
+rivet,Madame Rivet,réel,Montréal,ville,organisation,1925-01,2,Montréal,Québec,Canada
+rivet,Madame Rivet,réel,Rome,ville,texte,1925-12,4,Montréal,Québec,Canada
+[la directrice de la maison de la Fédération]|1925-10,[la directrice de la maison de la Fédération],réel anonyme,"Maison de la Fédération nationale Saint-Jean-Baptiste, 443 rue Sherbrooke Est",établissement,texte,1925-10,5,Montréal,Québec,Canada
+[la directrice de la maison de la Fédération]|1925-10,[la directrice de la maison de la Fédération],réel anonyme,Montréal,ville,organisation,1925-10,5,Montréal,Québec,Canada
+hilda benoit,Mme Hilda Benoit,réel,Lowell,ville,adresse,1925-10,5,Lowell,Massachusetts,États-Unis
+emma chapdelaine,Mlle Emma Chapdelaine,réel,Lowell,ville,adresse,1925-10,5,Lowell,Massachusetts,États-Unis
+emma chapdelaine,Mlle Emma Chapdelaine,réel,Massachusetts,province/état,adresse,1925-10,5,Lowell,Massachusetts,États-Unis
+emma chapdelaine,Mlle Emma Chapdelaine,réel,États-Unis,pays,organisation,1925-10,5,Lowell,Massachusetts,États-Unis
+chlorilda heroux,Mlle Chlorilda Héroux,réel,Lowell,ville,adresse,1925-10,5,Lowell,Massachusetts,États-Unis
+chlorilda heroux,Mlle Chlorilda Héroux,réel,Massachusetts,province/état,adresse,1925-10,5,Lowell,Massachusetts,États-Unis
+chlorilda heroux,Mlle Chlorilda Héroux,réel,États-Unis,pays,organisation,1925-10,5,Lowell,Massachusetts,États-Unis
+ant jalbert,Mlle Ant. Jalbert,réel,Lowell,ville,adresse,1925-10,5,Lowell,Massachusetts,États-Unis
+ant jalbert,Mlle Ant. Jalbert,réel,Massachusetts,province/état,adresse,1925-10,5,Lowell,Massachusetts,États-Unis
+ant jalbert,Mlle Ant. Jalbert,réel,États-Unis,pays,organisation,1925-10,5,Lowell,Massachusetts,États-Unis
+piette,Mlle Piette,réel,Montréal,ville,organisation,1925-10,5,Montréal,Québec,Canada
+thorn,Mlle Thorn,réel,Paroisse Sainte-Hélène,quartier,texte,1925-10,5,Montréal,Québec,Canada
+thorn,Mlle Thorn,réel,Montréal,ville,organisation,1925-10,5,Montréal,Québec,Canada
+dumontier,Mlle Dumontier,réel,Côte-Saint-Paul,quartier,texte,1925-10,5,Montréal,Québec,Canada
+dumontier,Mlle Dumontier,réel,Montréal,ville,organisation,1925-10,5,Montréal,Québec,Canada
+richer,Mlle Richer,réel,Maisonneuve,quartier,texte,1925-10,5,Montréal,Québec,Canada
+marie therese archambault,Marie-Thérèse Archambault,réel,École d'enseignement secondaire Notre-Dame (Montréal),établissement,texte,1925-10,8,Montréal,Québec,Canada
+[la captive chrétienne]|1925-10,[la captive chrétienne],réel anonyme,Pays des Iroquois (Agniers),région,récit,1925-10,12,,New York,États-Unis
+marquise de pindray d'ambelle,Isabelle de Pindray d'Ambelle (née Isabelle de Houdetot),réel,Paris,ville,wikipedia,,,Bordeaux,Nouvelle-Aquitaine,France
+marquise de pindray d'ambelle,Isabelle de Pindray d'Ambelle (née Isabelle de Houdetot),réel,Bordeaux,ville,wikipedia,,,Bordeaux,Nouvelle-Aquitaine,France
+marquise de pindray d'ambelle,Isabelle de Pindray d'Ambelle (née Isabelle de Houdetot),réel,Périgord,région,texte,1925-10,14,Bordeaux,Nouvelle-Aquitaine,France
+marquise de pindray d'ambelle,Isabelle de Pindray d'Ambelle (née Isabelle de Houdetot),réel,France,pays,wikipedia,,,Bordeaux,Nouvelle-Aquitaine,France
+eugenie de guerin,Eugénie de Guérin,réel,"château du Cayla, Andillac",établissement,wikipedia,,,Andillac,Tarn,France
+marquise de sevigne,"Marie de Rabutin-Chantal, marquise de Sévigné",réel,Paris,ville,wikipedia,,,Paris,Île-de-France,France
+marquise de sevigne,"Marie de Rabutin-Chantal, marquise de Sévigné",réel,Château de Grignan,établissement,wikipedia,,,Paris,Île-de-France,France
+marquise de sevigne,"Marie de Rabutin-Chantal, marquise de Sévigné",réel,France,pays,wikipedia,,,Paris,Île-de-France,France
+de grignan,"Françoise-Marguerite de Sévigné, comtesse de Grignan",réel,Paris,ville,wikipedia,,,Grignan,Provence (Drôme),France
+de grignan,"Françoise-Marguerite de Sévigné, comtesse de Grignan",réel,Grignan,village,wikipedia,,,Grignan,Provence (Drôme),France
+de grignan,"Françoise-Marguerite de Sévigné, comtesse de Grignan",réel,Marseille,ville,wikipedia,,,Grignan,Provence (Drôme),France
+de grignan,"Françoise-Marguerite de Sévigné, comtesse de Grignan",réel,France,pays,wikipedia,,,Grignan,Provence (Drôme),France
+pauline de simiane,"Pauline Adhémar de Monteil de Grignan, marquise de Simiane",réel,Paris,ville,wikipedia,,,Aix-en-Provence,Provence,France
+pauline de simiane,"Pauline Adhémar de Monteil de Grignan, marquise de Simiane",réel,Aix-en-Provence,ville,wikipedia,,,Aix-en-Provence,Provence,France
+marguerite d'escola,Marguerite d'Escola (Marguerite Augustine Marie Pauline Descola),réel,La Bastide-de-Sérou,village,wikipedia,,,Paris,Île-de-France,France
+marguerite d'escola,Marguerite d'Escola (Marguerite Augustine Marie Pauline Descola),réel,Paris,ville,wikipedia,,,Paris,Île-de-France,France
+marguerite d'escola,Marguerite d'Escola (Marguerite Augustine Marie Pauline Descola),réel,France,pays,wikipedia,,,Paris,Île-de-France,France
+louise de bayne,Louise de Bayne,réel,Gaillac,ville,wikipedia,,,Gaillac,Occitanie (Tarn),France
+louise de bayne,Louise de Bayne,réel,Tarn,région,wikipedia,,,Gaillac,Occitanie (Tarn),France
+louise de bayne,Louise de Bayne,réel,France,pays,wikipedia,,,Gaillac,Occitanie (Tarn),France
+annette d coderre,Mme Annette D. Coderre,réel,Sherbrooke,ville,texte,1925-11,4,Sherbrooke,Québec,Canada
+millette,Mme Millette (née Mlle Marin),réel,Sherbrooke,ville,texte,1925-11,4,Sherbrooke,Québec,Canada
+millette,Mme Millette (née Mlle Marin),réel,Montréal,ville,texte,1925-11,4,Sherbrooke,Québec,Canada
+dartois,Mme Dartois,réel,Hôpital Sainte-Justine,établissement,texte,1925-11,4,Montréal,Québec,Canada
+dartois,Mme Dartois,réel,Montréal,ville,organisation,1925-11,4,Montréal,Québec,Canada
+dartois,Mme Dartois,réel,Ottawa,ville,texte,1925-11,4,Montréal,Québec,Canada
+[telle fermière]|exposition des cercles de fermières,[telle fermière],incertain,Province de Québec,province/état,organisation,1925-11,5,,Québec,Canada
+marie germain,Mlle Marie Germain,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+robert taschereau,Mme Robert Taschereau,réel,"Maison de la Fédération nationale Saint-Jean-Baptiste, 443 rue Sherbrooke Est",établissement,organisation,1925-11,5,Montréal,Québec,Canada
+robert taschereau,Mme Robert Taschereau,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+a berthiaume,Mme A. Berthiaume,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+a e labelle,Mme A.-E. Labelle,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+a venne,Mme A. Venne,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+l de la haye,Mme L. de La Haye,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+e benoit,Mme E. Benoît,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+l b houle,Mme L.-B. Houlé,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+j a brousseau,Mme J.-A. Brousseau,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+z p sainte marie,Mme Z.-P. Sainte-Marie,réel,"Maison de la Fédération nationale Saint-Jean-Baptiste, 443 rue Sherbrooke Est",établissement,organisation,1925-11,5,Montréal,Québec,Canada
+z p sainte marie,Mme Z.-P. Sainte-Marie,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+e perras,Mme E. Perras,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+e saint maurice,Mme E. Saint-Maurice,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+rene lemieux,Mme René Lemieux,réel,"Maison de la Fédération nationale Saint-Jean-Baptiste, 443 rue Sherbrooke Est",établissement,organisation,1925-11,5,Montréal,Québec,Canada
+rene lemieux,Mme René Lemieux,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+j a duval,Mme J.-A. Duval,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+j a bedard,Mme J.-A. Bédard,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+l lamarre,Mme L. Lamarre,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+noel,Mlle Noël,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+aurette meunier,Mlle Aurette Meunier,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+juliette chabot,Mlle Juliette Chabot,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+d magnan,Mlle D. Magnan,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+germaine achim,Germaine Achim,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+e laforce,Mlle E. Laforce,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+carle,Mlle Carle,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+lea moll,Mlle Léa Moll,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+denis,Mlle St-Denis,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+alfred martineau,Mme Alfred Martineau,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+gagnon,Mme Gagnon,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+r quentin,Mlle R. Quentin,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+a duplessis,Mlle A. Duplessis,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+a nantel,Mlle A. Nantel,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+m miller,Mlle M. Miller,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+a sarrazin,Mlle A. Sarrazin,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+l sarrazin,Mlle L. Sarrazin,réel,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+[l'organisatrice de la nouvelle section]|1925-11,[l'organisatrice de la nouvelle section],réel anonyme,Pointe-Saint-Charles,quartier,texte,1925-11,5,Montréal,Québec,Canada
+[l'organisatrice de la nouvelle section]|1925-11,[l'organisatrice de la nouvelle section],réel anonyme,Montréal,ville,organisation,1925-11,5,Montréal,Québec,Canada
+marguerite perroy,Marguerite Perroy,réel,Clermont-Ferrand,ville,wikipedia,,,Clermont-Ferrand,Auvergne,France
+marguerite perroy,Marguerite Perroy,réel,France,pays,wikipedia,,,Clermont-Ferrand,Auvergne,France
+poncet,Cécile Poncet,réel,Isère,province/état,texte,1925-11,12,,Isère,France
+poncet,Cécile Poncet,réel,Grenoble,ville,wikipedia,,,,Isère,France
+poncet,Cécile Poncet,réel,Voiron,ville,wikipedia,,,,Isère,France
+radegonde de thuringe,Radegonde de Poitiers (sainte Radegonde),réel,Abbaye Sainte-Croix de Poitiers,établissement,wikipedia,,,Poitiers,Poitou,France
+radegonde de thuringe,Radegonde de Poitiers (sainte Radegonde),réel,Poitiers,ville,wikipedia,,,Poitiers,Poitou,France
+radegonde de thuringe,Radegonde de Poitiers (sainte Radegonde),réel,Thuringe,région,wikipedia,,,Poitiers,Poitou,France
+hedwige lefebvre,Mlle Hedwidge Lefebvre,réel,"769 est, rue Saint-Paul, Montréal",rue/adresse,adresse,1925-12,11,Montréal,Québec,Canada
+hedwige lefebvre,Mlle Hedwidge Lefebvre,réel,Montréal,ville,texte,1925-12,11,Montréal,Québec,Canada
+hedwige lefebvre,Mlle Hedwidge Lefebvre,réel,Montréal,ville,organisation,1925-12,3,Montréal,Québec,Canada
+"[Mme Lefebvre, mère de Hedwige et Hélène Lefebvre]|1925-12","[Mme Lefebvre, mère de Hedwige et Hélène Lefebvre]",réel,Montréal,ville,organisation,1925-12,3,Montréal,Québec,Canada
+florentine steenberghe engeringh,Florentine Steenberghe-Engeringh,réel,Pays-Bas,pays,texte,1925-12,4,Utrecht,Utrecht,Pays-Bas
+florentine steenberghe engeringh,Florentine Steenberghe-Engeringh,réel,Rome,ville,organisation,1925-12,4,Utrecht,Utrecht,Pays-Bas
+florentine steenberghe engeringh,Florentine Steenberghe-Engeringh,réel,Utrecht,ville,wikipedia,,,Utrecht,Utrecht,Pays-Bas
+helene weber,Helene Weber,réel,Allemagne,pays,texte,1925-12,4,,,Allemagne
+helene weber,Helene Weber,réel,Rome,ville,organisation,1925-12,4,,,Allemagne
+helene weber,Helene Weber,réel,Elberfeld,ville,wikipedia,,,,,Allemagne
+helene weber,Helene Weber,réel,Bonn,ville,wikipedia,,,,,Allemagne
+[la correspondante de La Bonne Parole à Rome]|1925-12,[la correspondante de La Bonne Parole à Rome],réel anonyme,Rome,ville,texte,1925-12,5,Rome,Latium,Italie
+[l'épouse d'Agricola]|1925-12,Domitia Decidiana,réel,Rome,ville,wikipedia,,,Rome,Latium,Italie
+marquise patrizi,La Marquise Patrizi,réel,Rome,ville,texte,1925-12,7,Rome,Latium,Italie
+vicomtesse de velard,La Vicomtesse de Vélard,réel,Rome,ville,organisation,1925-12,8,,,France
+vicomtesse de velard,La Vicomtesse de Vélard,réel,France,pays,organisation,1925-12,8,,,France
+miss fletcher,Margaret Fletcher,réel,Rome,ville,organisation,1925-12,8,Oxford,Angleterre,Royaume-Uni
+miss fletcher,Margaret Fletcher,réel,Oxford,ville,wikipedia,,,Oxford,Angleterre,Royaume-Uni
+miss fletcher,Margaret Fletcher,réel,Angleterre,pays,wikipedia,,,Oxford,Angleterre,Royaume-Uni
+princesse m c giustiniani bandini,Maria Cristina Giustiniani Bandini,réel,Rome,ville,organisation,1925-12,8,Rome,Latium,Italie
+princesse m c giustiniani bandini,Maria Cristina Giustiniani Bandini,réel,Rome,ville,wikipedia,,,Rome,Latium,Italie
+princesse f starhemberg,"Franziska (Fanny) von Starhemberg, princesse de Starhemberg",réel,Rome,ville,organisation,1925-12,8,,,Autriche
+princesse f starhemberg,"Franziska (Fanny) von Starhemberg, princesse de Starhemberg",réel,Vienne,ville,wikipedia,,,,,Autriche
+princesse f starhemberg,"Franziska (Fanny) von Starhemberg, princesse de Starhemberg",réel,Autriche,pays,wikipedia,,,,,Autriche
+chenu,Jeanne Chenu,réel,France,pays,texte,1925-12,9,Paris,Île-de-France,France
+chenu,Jeanne Chenu,réel,Paris,ville,wikipedia,,,Paris,Île-de-France,France
+chenu,Jeanne Chenu,réel,Royan,ville,wikipedia,,,Paris,Île-de-France,France
+marie anne laporte,Mlle Marie-Anne Laporte,réel,Montréal,ville,organisation,1925-12,11,Montréal,Québec,Canada
+"[la jeune femme juive, mère pauvre]|conte pour le jour de noël","[la jeune femme juive, mère pauvre]",fictif,Bethléem,village,récit,1925-12,12,Bethléem,Judée,Palestine
+lucette,Lucette,pseudonyme,Montréal,ville,organisation,1925-12,14,Montréal,Québec,Canada
