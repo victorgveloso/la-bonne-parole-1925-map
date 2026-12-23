@@ -62,6 +62,27 @@
   #detail .list-w .ph{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-2)}
   #detail .list-w small{display:block;color:var(--ink-2);font-size:12px}
 
+  /* people / places switch */
+  .mode{display:flex;margin:8px 0 2px;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+  .mode button{flex:1;font:inherit;font-size:15px;min-height:36px;border:0;background:#fffaf0;color:var(--ink);cursor:pointer}
+  .mode button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:600}
+  .mode button:focus-visible{outline:3px solid #f2c14e;outline-offset:-3px}
+  body.lieux .only-people, body:not(.lieux) .only-places{display:none!important}
+
+  /* place markers (places mode) */
+  .pm{display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(138,47,29,.86);color:#fff;border:2px solid var(--paper);box-shadow:var(--shadow);font-weight:600;font-family:var(--serif);cursor:pointer}   /* no position here: MapLibre sets it */
+  .pm.histo{background:rgba(63,90,107,.9)}
+  .pm.approx{outline:2px dashed var(--approx);outline-offset:1px}
+  .pm:hover{filter:brightness(1.15)}
+  .pm.sel{outline:4px solid #f2c14e;outline-offset:1px}
+  .pm .nm{position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);width:max-content;max-width:170px;text-align:center;font-size:13px;line-height:1.15;font-weight:600;color:var(--ink);background:rgba(244,236,216,.94);border-radius:3px;padding:2px 6px;pointer-events:none}
+  .pm .nm small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-2)}
+  #detail .place{border-top:2px solid var(--ink);margin-top:16px;padding-top:10px}
+  #detail .place:first-of-type{margin-top:8px}
+  #detail .place h4.pn{font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);border:0;margin:0 0 2px;padding:0;line-height:1.25}
+  #detail .why{align-items:flex-start}
+  #detail .why p{margin:2px 0 0;font-size:13.5px;line-height:1.4}
+
   /* markers */
   .wm{width:40px;height:40px;border-radius:50%;border:3px solid var(--contemp);background:#fffaf0 center/cover no-repeat;box-shadow:var(--shadow);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ink);transition:transform .12s}
   .wm.histo{border-color:var(--histo)}
@@ -149,8 +170,11 @@
   <p class="sub">Organe de la Fédération nationale Saint-Jean-Baptiste — onze numéros, janvier à décembre 1925</p>
   <div class="stat" id="stat"></div>
 
-  <h2>Chercher une femme</h2>
-  <input id="search" type="search" placeholder="Nom (ex. Gérin-Lajoie, Lefebvre…)" autocomplete="off">
+  <div class="mode" role="group" aria-label="Ce que montre la carte">
+    <button id="m-people" aria-pressed="true">Personnes</button><button id="m-places" aria-pressed="false">Lieux</button></div>
+
+  <h2>Chercher une femme ou un lieu</h2>
+  <input id="search" type="search" placeholder="Ex. Gérin-Lajoie, Hochelaga…" aria-label="Chercher une femme ou un lieu" autocomplete="off">
   <ul id="results"></ul>
 
   <h2>Afficher</h2>
@@ -177,7 +201,13 @@
   <button class="btn" id="go-world">Vue du monde</button>
 
   <h2>Légende</h2>
-  <div class="legend">
+  <div class="legend only-places">
+    <div><span class="pm" style="width:24px;height:24px;font-size:12px">12</span> lieu : nombre de femmes qui y sont rattachées</div>
+    <div><span class="pm histo" style="width:24px;height:24px;font-size:12px">2</span> seulement des figures historiques</div>
+    <div><span class="pm approx" style="width:22px;height:22px;font-size:12px;margin:0 3px">1</span> position approximative</div>
+    <div>Les lieux proches sont réunis ; zoomez pour les séparer.</div>
+  </div>
+  <div class="legend only-people">
     <div><span class="sw" style="border-color:var(--contemp)"></span> femme active ou citée en 1925</div>
     <div><span class="sw" style="border-color:var(--histo)"></span> figure historique évoquée</div>
     <div><span class="sw" style="border-color:var(--contemp);border-style:dashed"></span> position approximative</div>
@@ -305,6 +335,83 @@ function womanEl(p){
   return el;
 }
 
+// ---------------------------------------------------------------- places mode
+const placesMode = () => document.body.classList.contains('lieux');
+const shortSite = s => s.nom.split(' — ')[0].replace(/ \((ville seulement|emplacement|auj\.|Kristiania|Isère|Lorraine|Bourgogne|Massachusetts|Afrique|cathédrale|école).*$/,'').replace('Maison de la Fédération nationale Saint-Jean-Baptiste','Maison de la Fédération');
+const nWomen = pins => new Set(pins.map(p=>p.w)).size;
+const pl = (n, one, many) => `${n} ${n>1?many:one}`;
+let openPlace = null;                 // site keys shown in the panel
+// name a group of neighbouring sites after what they share, else after the busiest one
+function groupName(g){
+  const main = g.reduce((a,b)=> nWomen(b.pins) > nWomen(a.pins) ? b : a);
+  if (g.length === 1) return shortSite(main.site);
+  const MTL = /^(montreal)$/, inMtl = s => MTL.test(s.site.groupe) || ['villemarie','bonsecours'].includes(s.k);
+  const nM = g.filter(inMtl).length;
+  if (nM >= 6) return 'Montréal';
+  if (g.every(s => /Paris|Neuilly/.test(s.site.nom))) return 'Paris';
+  if (g.every(s => /Rome/.test(s.site.nom))) return 'Rome';
+  if (g.every(s => /Québec/.test(s.site.nom))) return 'Québec';
+  return shortSite(main.site);
+}
+function renderPlaces(groups){
+  const items = groups.map(g => ({g, n: nWomen(g.flatMap(s=>s.pins)), main: g.reduce((a,b)=> nWomen(b.pins) > nWomen(a.pins) ? b : a)}))
+    .sort((a,b)=> b.n - a.n);
+  const boxes = [];                   // labels already placed: a smaller place loses its label rather than overlap
+  for (const {g,n,main} of items){
+    const pins = g.flatMap(s=>s.pins), d = Math.round(22 + 7.5*Math.sqrt(n)), name = groupName(g);
+    const el = document.createElement('div');
+    el.className = 'pm' + (pins.every(isHisto)?' histo':'') + (g.length===1 && APPROX.has(main.site.prec)?' approx':'') + (openPlace && g.some(s=>openPlace.includes(s.k))?' sel':'');
+    el.style.cssText = `width:${d}px;height:${d}px;font-size:${Math.min(22, 12+n/4)}px`;
+    el.textContent = n; el.tabIndex = 0; el.setAttribute('role','button');
+    const far = Math.max(...g.map(s => new maplibregl.LngLat(s.site.lon,s.site.lat).distanceTo(new maplibregl.LngLat(main.site.lon,main.site.lat)))) > 30000;
+    const sub = g.length===1 ? '' : far ? `et ${pl(g.length-1,'autre lieu','autres lieux')} à cette échelle` : ['Montréal','Paris','Rome','Québec'].includes(name) ? pl(g.length,'lieu','lieux') : `et ${pl(g.length-1,'lieu proche','lieux proches')}`;
+    el.title = `${name}${sub?` (${sub})`:''} : ${pl(n,'femme','femmes')}`;
+    el.setAttribute('aria-label', el.title);
+    const c = map.project([main.site.lon, main.site.lat]), w = Math.min(170, name.length*7.2+14), lines = Math.ceil(name.length*7.2/158) + (sub?1:0), h = lines*15+6;
+    const box = [c.x-w/2, c.y+d/2+2, c.x+w/2, c.y+d/2+2+h], disc = [c.x-d/2, c.y-d/2, c.x+d/2, c.y+d/2];
+    const hit = b => boxes.some(o => b[0]<o[2] && b[2]>o[0] && b[1]<o[3] && b[3]>o[1]);
+    if (!hit(box) && !items.some(o => { if (o.g===g) return false; const q = map.project([o.main.site.lon,o.main.site.lat]), k = (22+7.5*Math.sqrt(o.n))/2; return box[0]<q.x+k && box[2]>q.x-k && box[1]<q.y+k && box[3]>q.y-k; })){
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.innerHTML = esc(name) + (sub?`<small>${esc(sub)}</small>`:'');
+      el.appendChild(nm); boxes.push(box);
+    }
+    boxes.push(disc);
+    const go = ev => { ev.stopPropagation(); showPlaces(g.map(s=>s.k), far ? `${name} et autres lieux` : name); };
+    el.onclick = go; el.onkeydown = ev => { if (ev.key==='Enter' || ev.key===' ') { ev.preventDefault(); go(ev); } };
+    markers.push(new maplibregl.Marker({element:el}).setLngLat([main.site.lon,main.site.lat]).addTo(map));
+  }
+}
+// detail of a place (or of neighbouring places merged at this scale): who is tied to it, and why
+window.showPlaces = function(keys, name){
+  lastShown = null; selected = null; openPlace = keys;
+  const S = keys.map(k => ({k, site:D.sites[k], pins:(bySite[k]||[]).filter(visiblePin)})).filter(s=>s.pins.length || keys.length===1).sort((a,b)=> nWomen(b.pins)-nWomen(a.pins));
+  const n = nWomen(S.flatMap(s=>s.pins)), many = S.length > 1;
+  let h = `<div class="body"><h3>${esc(many ? name : S[0].site.nom)}</h3><div class="dates">${pl(n,'femme rattachée','femmes rattachées')}${many?` à ${S.length} lieux réunis à cette échelle`:' à ce lieu'}</div>`;
+  if (many) h += `<button class="btn" id="zoom-places">Zoomer pour séparer ces lieux</button>`;
+  for (const s of S){
+    h += `<section class="place">${many?`<h4 class="pn">${esc(s.site.nom)}</h4>`:''}<div class="site"><span class="prec">Précision : ${esc(s.site.prec_label)}</span><br>${esc(s.site.about)}</div>`;
+    if (s.pins.length) h += `<h4>${pl(s.pins.length,'femme','femmes')} : pourquoi ce lieu</h4>` + s.pins.slice().sort((a,b)=>D.women[b.w].occ.length-D.women[a.w].occ.length).map(p => whyRow(p)).join('');
+    h += '</section>';
+  }
+  open(h + '</div>');
+  const zb = $('#zoom-places');
+  if (zb) zb.onclick = () => { const b = new maplibregl.LngLatBounds(); S.forEach(s=>b.extend([s.site.lon,s.site.lat]));
+    map.fitBounds(b, {padding: isMobile()?50:{top:90,bottom:90,left:350,right:440}, maxZoom:16}); };
+  document.querySelectorAll('.pm.sel').forEach(e=>e.classList.remove('sel'));
+  render();
+};
+function whyRow(p){
+  const w = D.women[p.w];
+  const img = w.portrait ? `<img src="${esc(w.portrait.src)}" alt="">` : `<span class="ph" style="border-color:${w.historique?'var(--histo)':'var(--contemp)'}">${esc(initials(w.nom))}</span>`;
+  return `<div class="list-w why" role="button" tabindex="0" onkeydown="if(event.key==='Enter')this.click()" onclick="showWoman(${JSON.stringify(p.w).replace(/"/g,'&quot;')},'${p.s}')">${img}<div><b>${esc(w.nom)}</b><p>${esc(p.sens)}</p></div></div>`;
+}
+function setMode(places){
+  document.body.classList.toggle('lieux', places);
+  $('#m-people').setAttribute('aria-pressed', String(!places)); $('#m-places').setAttribute('aria-pressed', String(places));
+  closeDetail(); render();
+}
+$('#m-people').onclick = () => setMode(false);
+$('#m-places').onclick = () => setMode(true);
+
 function render(){
   clear();
   const z = map.getZoom();
@@ -322,7 +429,8 @@ function render(){
     }
     groups.push(g);
   }
-  for (const g of groups){
+  if (placesMode()) renderPlaces(groups);
+  else for (const g of groups){
     const allPins = g.flatMap(s=>s.pins);
     if (g.length > 1){
       // merged bubble: drawn on the site with the most pins (an average of the sites can fall in the wrong country),
@@ -361,14 +469,16 @@ function render(){
     }
   }
   // landmarks without women
+  if (!placesMode()) {
   const lm = D.sites.monument;
   const el = document.createElement('div'); el.className='landmark'; el.title = lm.nom;
   el.onclick = ev => { ev.stopPropagation(); showSite('monument'); };
   markers.push(new maplibregl.Marker({element:el}).setLngLat([lm.lon,lm.lat]).addTo(map));
+  }
   const tot = D.pins.filter(visiblePin);
   const nAlive = new Set(tot.filter(p=>pinLife(p)==='alive').map(p=>p.w)).size;
   $('#y-note').textContent = yearOn() ? `${nAlive} femme${nAlive>1?'s':''} vivante${nAlive>1?'s':''} en ${year()} d'après les dates connues.` : '';
-  $('#stat').textContent = `${new Set(tot.map(p=>p.w)).size} femmes sur la carte, ${tot.length} lieux-mentions · ${D.unplaced.length} autres sans lieu cartographiable`;
+  $('#stat').textContent = placesMode() ? `${new Set(tot.map(p=>p.s)).size} lieux, ${new Set(tot.map(p=>p.w)).size} femmes rattachées` : `${new Set(tot.map(p=>p.w)).size} femmes sur la carte, ${tot.length} lieux-mentions · ${D.unplaced.length} autres sans lieu cartographiable`;
 }
 function bubble(pins, label){
   const el = document.createElement('div'); el.className='sitem';
@@ -384,7 +494,7 @@ function setYear(v){
   v = Math.max(1400, Math.min(1985, Math.round(+v || 1925)));
   $('#y').value = v; $('#y-n').value = v;
   cancelAnimationFrame(raf);
-  raf = requestAnimationFrame(() => { render(); if (lastShown && detail.style.display !== 'none') showWoman(...lastShown); });
+  raf = requestAnimationFrame(() => { render(); if (detail.style.display === 'none') return; if (lastShown) showWoman(...lastShown); else if (openPlace) showPlaces(openPlace, inner.querySelector('h3')?.textContent); });
 }
 $('#y-on').onchange = () => { const on = yearOn(); ['#y','#y-n','#y-unk'].forEach(s=>$(s).disabled=!on); setYear(year()); };
 $('#y').oninput = e => setYear(e.target.value);
@@ -397,7 +507,7 @@ for (const [v,t] of [[1640,'1640 · Ville-Marie'],[1700,'1700'],[1850,'1850'],[1
 
 // ---------------------------------------------------------------- panels
 const detail = $('#detail'), inner = $('#detail-inner');
-function closeDetail(){ detail.style.display='none'; selected=null; document.querySelectorAll('.wm.sel').forEach(e=>e.classList.remove('sel')); sheetPadding(); }
+function closeDetail(){ detail.style.display='none'; selected=null; openPlace=null; document.querySelectorAll('.pm.sel').forEach(e=>e.classList.remove('sel')); document.querySelectorAll('.wm.sel').forEach(e=>e.classList.remove('sel')); sheetPadding(); }
 detail.querySelector('.close').onclick = closeDetail;
 function open(html){
   inner.innerHTML = html; detail.style.display='block'; detail.scrollTop=0;
@@ -484,6 +594,7 @@ window.showWoman = function(wid, sk){
   if (w.role_cat) h += `<span class="tag" style="background:var(--ink-2)">${esc(w.role_cat)}</span>`;
   if (p){
     h += `<h4>Ce que ce lieu représente pour elle</h4><p class="sens">${esc(p.sens)}</p>`;
+    if (placesMode()) h += `<button class="btn" onclick="showPlaces(['${p.s}'])">Voir toutes les femmes de ce lieu</button>`;
     h += `<h4>Le lieu en 1925</h4><div class="site"><b>${esc(site.nom)}</b><span class="prec">Précision : ${esc(site.prec_label)}</span><br>${esc(site.about)}</div>`;
     const others = mine.filter(x=>x!==p);
     if (others.length) h += `<p class="site others">Autres lieux : ${others.map(o=>`<a onclick="flyTo('${o.s}');showWoman(${JSON.stringify(wid).replace(/"/g,'&quot;')},'${o.s}')">${esc(D.sites[o.s].nom)}</a>`).join(' · ')}</p>`;
@@ -544,6 +655,11 @@ $('#search').oninput = () => {
   const ul = $('#results'); ul.innerHTML='';
   if (q.length < 2) return;
   const norm = s => (s||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+  for (const s of Object.values(D.sites).filter(s => norm(s.nom).includes(q) && (bySite[s.key]||[]).some(visiblePin)).slice(0,8)){
+    const li = document.createElement('li'); li.textContent = 'Lieu : ' + s.nom;
+    li.onclick = () => { flyTo(s.key); showPlaces([s.key], s.nom); };
+    ul.appendChild(li);
+  }
   const hits = Object.values(D.women).filter(w => norm(w.nom).includes(q) || norm(w.imprime).includes(q)).slice(0,30);
   for (const w of hits){
     const li = document.createElement('li');
@@ -558,6 +674,10 @@ $('#go-par').onclick = () => map.flyTo({center:[2.335,48.858], zoom:12.3});
 $('#go-world').onclick = () => map.flyTo({center:[-30,40], zoom: isMobile() ? 1 : 2.2});
 for (const b of ['#go-mtl','#go-par','#go-world']) $(b).addEventListener('click', () => { if (isMobile()) collapseControls(true); });
 map.on('click', () => {});
+// shareable start view: ?vue=lieux opens the places; &lieu=hochelaga opens one of them
+const start = new URLSearchParams(location.search);
+if (start.get('vue') === 'lieux') setMode(true);
+if (placesMode() && Object.hasOwn(D.sites, start.get('lieu') ?? '')) map.once('load', () => showPlaces([start.get('lieu')]));
 </script>
 </body>
 </html>

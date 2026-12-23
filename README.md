@@ -4,6 +4,10 @@ Carte interactive des femmes nommées dans *La Bonne Parole* (organe de la Féd�
 
 Chaque épingle relie une femme à un lieu que la revue lui associe, avec son rôle, le contexte de ses mentions (mois, page) et ce que ce lieu représente pour elle. Les portraits viennent de Wikidata et Wikipédia (Wikimedia Commons).
 
+**Deux vues**, à choisir en haut du menu :
+- *Personnes* : chaque femme à l'endroit que la revue lui associe ;
+- *Lieux* : les lieux d'abord, avec le nombre de femmes. Les lieux proches sont réunis selon l'échelle ; la fiche d'un lieu liste les femmes qui y sont rattachées et pourquoi. Lien direct : `?vue=lieux`, ou `?vue=lieux&lieu=hochelaga` pour ouvrir un lieu.
+
 **Fond de carte au plus près de 1925 :**
 - monde : [OpenHistoricalMap](https://www.openhistoricalmap.org) filtré au 1er juillet 1925 ;
 - Montréal : plan Rand McNally de 1924 ([David Rumsey Map Collection](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~201811~3000718)) ;
