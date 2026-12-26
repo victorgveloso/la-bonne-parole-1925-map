@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Les mots de La Bonne Parole</title>
+<meta name="claude:search" content="Nuage de mots interactif sur le vocabulaire adressé aux femmes dans les 11 numéros de 1925 de La Bonne Parole. Cliquer un mot (dévouement, devoirs, sacrifice, foyer, coquetterie) ouvre des bulles avec l'extrait numérisé et sa transcription. Discours, sexisme, féminisme catholique.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10131f);--ink:light-dark(#14172b,#eceefa);--mut:light-dark(#555a75,#a9afcb);--line:light-dark(#d5d8e6,#343a58);--soft:light-dark(#edf0fb,#1a1f36);
+--don:light-dark(#c4281a,#ff7a68);--foyer:light-dark(#22399a,#8ea6ff);--tenue:light-dark(#0b6e5c,#4fc9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+header,section{padding:clamp(20px,3vw,36px) max(3vw,16px)}header>*,section>*{max-width:1360px;margin-inline:auto}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance;margin-block:0 10px}
+h1{font-size:clamp(30px,4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}
+header p{margin-block:0 12px}header p span,.note p{display:block;max-width:78ch}
+.fams{display:flex;flex-wrap:wrap;gap:6px 24px;padding:0;margin-block:0;list-style:none;font-size:15px}.fams i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px}
+#wrap{padding-top:0;padding-bottom:36px}
+#stage{position:relative;max-width:1360px}
+#cloud{position:relative;margin-inline:auto}
+#cloud button{position:absolute;left:0;top:0;border:0;background:none;padding:0;margin:0;font-family:Gloock,Georgia,serif;line-height:1;white-space:nowrap;cursor:pointer;transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .25s}
+#cloud button::after{content:"";position:absolute;inset:-6px -4px}
+#cloud button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+.on #cloud button{opacity:.38}.on #cloud button:hover,.on #cloud button:focus-visible{opacity:1}.on #cloud button[aria-pressed=true]{opacity:1;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.12em}
+:focus-visible{outline:3px solid var(--foyer);outline-offset:3px;border-radius:3px}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#lines path{fill:none;stroke-width:1.5;opacity:.65}
+.side{display:none}
+.on #stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px) minmax(0,1fr);gap:0 36px;align-items:start}
+.on .side{display:grid;gap:16px;align-content:start}.on #mid{position:sticky;top:12px}
+.bub{background:var(--bg);border:2px solid var(--c);border-radius:18px;padding:12px;animation:pop .35s both cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.bub button{display:block;width:100%;padding:0;border:0;background:#faf5e8;border-radius:8px;overflow:hidden;cursor:zoom-in}
+.bub img{display:block;width:100%;height:auto;max-height:230px;object-fit:contain}
+.bub blockquote{margin:10px 2px 8px;font-size:16px;line-height:1.45}.bub b,dialog b{font-weight:800;color:var(--c)}
+.bub .s{margin:0 2px 6px;font-size:15px;font-weight:600}.bub .r{margin:0 2px;font-size:14px;color:var(--mut)}
+#lines{z-index:0}#mid{z-index:1}#bar{background:var(--bg);width:fit-content;margin-inline:auto;position:relative;display:none;text-align:center;padding-top:14px}.on #bar{display:block}#bar p{margin:0 0 10px}#bar strong{font:400 26px/1.1 Gloock,Georgia,serif;display:block}
+#bar small{font-size:14px;color:var(--mut)}
+.btn{font:inherit;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}.btn:disabled{opacity:.4;cursor:default}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.soft{background:var(--soft)}
+#rank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 40px;margin-block:16px 0;padding:0;list-style:none}
+#rank button{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;width:100%;min-height:40px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:2px 0}#rank button:hover span:first-child{text-decoration:underline}
+#rank i{display:block;height:12px;border-radius:0 3px 3px 0}#rank small{font-size:14px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+.note p{margin-block:0 12px}
+dialog{border:0;border-radius:12px;padding:20px;width:min(980px,94vw);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}dialog img{width:100%;height:auto;border-radius:6px;background:#faf5e8}dialog p{margin:12px 0}
+@media(max-width:1020px){.on #stage{display:flex;flex-direction:column;align-items:stretch}#L{order:2}#R{order:3}.on #R{display:none}.on #mid{position:static}.on .side{margin-top:16px}#lines{display:none}#rank{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1300px) and (min-width:1021px){.on #stage{grid-template-columns:minmax(0,1fr) minmax(0,380px) minmax(0,1fr);gap:0 24px}#rank{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>Ce que <em>La Bonne Parole</em> attend des femmes, mot à mot</h1>
+<p><span id="lead"></span></p>
+<ul class="fams"><li><i style="background:var(--don)"></i>Se donner et obéir</li><li><i style="background:var(--foyer)"></i>Le foyer et la maternité</li><li><i style="background:var(--tenue)"></i>La conduite et l'apparence</li></ul></header>
+<section id="wrap"><div id="stage"><div class="side" id="L"></div><div id="mid"><div id="cloud" role="group" aria-label="Nuage de mots"></div><div id="bar" aria-live="polite"></div></div><div class="side" id="R"></div><svg id="lines" aria-hidden="true"></svg></div></section>
+<section class="soft"><h2>Le même vocabulaire, en liste</h2><p>« 27 sur 45 » : le mot apparaît 45 fois dans la revue, dont 27 à propos des femmes.</p><ul id="rank"></ul></section>
+<section class="note"><h2>Comment lire ce nuage</h2><p id="n1"></p><p id="n2"></p>
+<p>Un mot retenu n'est pas forcément une contrainte. Certains passages louent une femme, d'autres demandent son engagement civique. La phrase sous chaque transcription dit ce que le passage attend des femmes ou dit d'elles, et une mention signale les paroles de personnages et les propos cités.</p>
+<p>Le tri a été fait par une seule lecture assistée par IA, à partir du texte numérisé. Il reste à faire valider par une historienne ou un historien avant toute citation. Les passages les plus parlants sont placés en premier. Les pages indiquées sont celles des PDF.</p></section>
+<dialog id="dlg"></dialog>
+<script src="data.js"></script><script src="images.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const MO={'01':'janvier','02':'février','03':'mars','04':'avril','05':'mai','06':'juin','07-08':'juillet-août','09':'septembre','10':'octobre','11':'novembre','12':'décembre'};
+const {terms,occ,totals}=D,N=terms.reduce((a,t)=>a+t.n,0),mx=Math.max(...terms.map(t=>t.n)),pl=(n,s)=>n+' '+s+(n>1?'s':'');
+$('#lead').textContent=`Plus un mot est grand, plus il revient dans des phrases qui décrivent, jugent ou guident les femmes, dans les onze numéros de 1925. Cliquez sur un mot pour voir ses extraits numérisés et leur transcription.`;
+$('#n1').textContent=`La taille compte les occurrences littérales : ${N} retenues sur ${totals.hits} trouvées. Les autres parlent d'hommes, de Dieu, de la nation, d'un établissement ou d'une publicité. Chaque mot réunit sa famille : « sacrifice » compte aussi « se sacrifier », et « frivole » compte aussi « mondaine » et « futile ». Une même phrase peut compter pour plusieurs mots.`;
+$('#n2').textContent=`« Obéissance » et « coupable » n'apparaissent pas dans le nuage. L'idée d'obéissance est bien présente dans la revue, mais elle passe par d'autres mots, comme « devoirs », « docile » ou « soumettre ». Les ${totals.ob} occurrences d'« obéissance » et les ${totals.co} de « coupable » ne visent pas les femmes.`;
+const cloud=$('#cloud'),cv=document.createElement('canvas').getContext('2d');let cur=null,page=0,PER=6;
+const btn=terms.map((t,i)=>{const b=document.createElement('button');b.textContent=t.l;b.style.color=`var(--${t.f})`;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',`${t.l}, ${pl(t.n,'occurrence')}`);b.title=pl(t.n,'occurrence');b.onclick=()=>pick(cur===i?null:i);cloud.append(b);return b});
+function layout(w,asp,lo,hi){ // spiral placement, largest first
+  let k=1,P,ext;
+  for(let tr=0;tr<14;tr++){P=[];
+    terms.forEach((t,i)=>{const fs=(lo+(hi-lo)*Math.sqrt((t.n-1)/(mx-1)))*k;cv.font=`${fs}px Gloock, Georgia, serif`;const ww=cv.measureText(t.l).width+fs*.16+8,hh=fs*1.06+7;
+      for(let a=i*1.7,s=0;;s++){const r=2.1*Math.sqrt(s)*2,x=Math.cos(a+s*.35)*r*asp-ww/2,y=Math.sin(a+s*.35)*r-hh/2;
+        if(P.every(q=>x+ww<q.x||q.x+q.w<x||y+hh<q.y||q.y+q.h<y)||s>9000){P.push({x,y,w:ww,h:hh,fs});break}}});
+    const x0=Math.min(...P.map(p=>p.x)),x1=Math.max(...P.map(p=>p.x+p.w)),y0=Math.min(...P.map(p=>p.y)),y1=Math.max(...P.map(p=>p.y+p.h));ext={x0,y0,w:x1-x0,h:y1-y0};
+    if(ext.w<=w)break;k*=Math.max(.8,Math.min(.97,w/ext.w))}
+  return {P,ext}}
+function place(){const w=cloud.clientWidth,small=w<620,{P,ext}=layout(w,small?.9:1.75,small?(w<400?15:17):21,small?58:92);
+  cloud.style.height=ext.h+'px';P.forEach((p,i)=>{btn[i].style.fontSize=p.fs+'px';btn[i].style.transform=`translate(${p.x-ext.x0+(w-ext.w)/2+4}px,${p.y-ext.y0}px)`})}
+const ref=o=>`${esc(o.ti)}, ${MO[o.m]} 1925, p. ${o.p}${/personnage/.test(o.v)?' · parole de personnage':/cité/.test(o.v)?' · propos cité':''}`;
+function pick(i,pg=0){cur=i;page=pg;btn.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const on=i!==null;document.body.classList.toggle('on',on);$('#L').innerHTML=$('#R').innerHTML='';$('#lines').innerHTML='';place();if(!on)return;
+  const t=terms[i],O=occ.filter(o=>o.t===t.k);PER=innerWidth>1020?6:4;const S=O.slice(pg*PER,pg*PER+PER),h=[0,0],w=$('#L').clientWidth||320;document.body.style.setProperty('--c',`var(--${t.f})`);
+  S.forEach((o,j)=>{const el=document.createElement('article');el.className='bub';el.style.animationDelay=j*60+'ms';
+    el.innerHTML=`<button aria-label="Agrandir l'extrait numérisé"><img src="${IMG[o.i]}" width="${o.w}" height="${o.h}" alt="Extrait numérisé : ${esc(o.x.replace(/\*\*/g,'')).replace(/"/g,'&quot;')}"></button><blockquote>${bold(o.x)}</blockquote><p class="s">${esc(o.s)}</p><p class="r">${ref(o)}</p>`;
+    el.querySelector('button').onclick=()=>zoom(o);const c=innerWidth>1020?(h[0]<=h[1]?0:1):0;h[c]+=Math.min(230,w*o.h/o.w)+o.x.length*.42+90;$(c?'#R':'#L').append(el)});
+  const np=Math.ceil(O.length/PER);
+  $('#bar').innerHTML=`<p><strong style="color:var(--c)">${t.l}</strong>${pl(t.n,'occurrence')} dans ${pl(t.x,'texte')}<br><small>Formes relevées : ${esc(t.forms.join(', '))}</small></p><div class="nav">${np>1?`<button class="btn" id="pv" ${pg?'':'disabled'}>Précédents</button><button class="btn" id="nx" ${pg<np-1?'':'disabled'}>Suivants (${pg+1}/${np})</button>`:''}<button class="btn" id="cl">Fermer</button></div>`;
+  if(np>1){$('#pv').onclick=()=>pick(i,pg-1);$('#nx').onclick=()=>pick(i,pg+1)}$('#cl').onclick=()=>{pick(null);btn[i].focus()};
+  setTimeout(lines,560)}
+function lines(){const s=$('#lines');s.innerHTML='';if(cur===null||innerWidth<=1020)return;const S=$('#stage').getBoundingClientRect(),b=btn[cur].getBoundingClientRect(),y=b.top+b.height/2-S.top;
+  document.querySelectorAll('.bub').forEach(e=>{const r=e.getBoundingClientRect(),l=r.left<b.left,x1=(l?r.right:r.left)-S.left,y1=Math.max(r.top+24,Math.min(r.bottom-24,b.top+b.height/2))-S.top,x0=(l?b.left-4:b.right+4)-S.left,m=(x0+x1)/2;
+    s.insertAdjacentHTML('beforeend',`<path d="M${x0} ${y}C${m} ${y} ${m} ${y1} ${x1} ${y1}" stroke="var(--c)"/>`)})}
+function zoom(o){const d=$('#dlg');d.innerHTML=`<img src="${IMG[o.i]}" alt=""><p>${bold(o.x)}</p><p style="color:var(--mut);font-size:15px">${ref(o)}</p><button class="btn">Fermer</button>`;d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.showModal()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!==null&&!$('#dlg').open){const i=cur;pick(null);btn[i].focus()}});
+$('#stage').addEventListener('transitionend',lines);$('#stage').addEventListener('animationend',lines);
+addEventListener('scroll',()=>requestAnimationFrame(lines),{passive:true});
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;cur===null?place():pick(cur,0)}});
+$('#rank').innerHTML=terms.map((t,i)=>`<li><button data-i="${i}"><span>${t.l}</span><i style="width:${100*t.n/mx}%;background:var(--${t.f})"></i><small>${t.n} sur ${t.tot}</small></button></li>`).join('');
+$('#rank').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);$('#wrap').scrollIntoView({behavior:'smooth'})}};
+place();document.fonts.load('40px Gloock').then(()=>{place();const m=decodeURIComponent(location.hash.slice(1)),i=terms.findIndex(t=>t.k===m);if(i>=0)pick(i)});
+</script></body></html>
