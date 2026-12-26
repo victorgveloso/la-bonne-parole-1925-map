@@ -7,6 +7,7 @@ on:
       - 'index.html'
       - 'georef_*.js'
       - 'portraits/**'
+      - 'visualisations/**'
       - 'data/**'
       - 'build/**'
       - 'requirements.txt'
@@ -38,7 +39,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html data.js georef_*.js _site/
-          cp -r portraits _site/
+          cp -r portraits visualisations _site/
           touch _site/.nojekyll
           # cache-busting: browsers must not pair a new index.html with an old data.js
           v=${GITHUB_SHA::7}
